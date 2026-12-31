@@ -3,61 +3,91 @@
 @tailwind utilities;
 
 :root {
-  --neu-bg: #E8E5DF;
+  --neu-bg: #e8e5df;
   --neu-shadow-dark: rgba(163, 159, 151, 0.42);
   --neu-shadow-light: rgba(255, 255, 255, 0.8);
 }
 html {
   scroll-behavior: smooth;
-  background-color: #E8E5DF;
+  background-color: #e8e5df;
 }
 body {
-  background-color: #E8E5DF;
+  background-color: #e8e5df;
   overflow-x: hidden;
 }
 .neu-nav {
-  box-shadow: 6px 8px 20px rgba(163, 159, 151, 0.34), -4px -4px 12px rgba(255, 255, 255, 0.72);
+  box-shadow:
+    6px 8px 20px rgba(163, 159, 151, 0.34),
+    -4px -4px 12px rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.45);
 }
 .neu-card {
-  box-shadow: 8px 8px 20px var(--neu-shadow-dark), -8px -8px 20px var(--neu-shadow-light);
+  box-shadow:
+    8px 8px 20px var(--neu-shadow-dark),
+    -8px -8px 20px var(--neu-shadow-light);
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
 .neu-card-hover {
-  box-shadow: 8px 8px 20px var(--neu-shadow-dark), -8px -8px 20px var(--neu-shadow-light);
+  box-shadow:
+    8px 8px 20px var(--neu-shadow-dark),
+    -8px -8px 20px var(--neu-shadow-light);
   border: 1px solid rgba(255, 255, 255, 0.35);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 .neu-card-hover:hover {
-  box-shadow: 11px 11px 26px rgba(163, 159, 151, 0.48), -9px -9px 22px rgba(255, 255, 255, 0.88);
+  box-shadow:
+    11px 11px 26px rgba(163, 159, 151, 0.48),
+    -9px -9px 22px rgba(255, 255, 255, 0.88);
 }
 .neu-modal {
-  box-shadow: 14px 18px 42px rgba(44, 43, 40, 0.24), -6px -6px 18px rgba(255, 255, 255, 0.5);
+  box-shadow:
+    14px 18px 42px rgba(44, 43, 40, 0.24),
+    -6px -6px 18px rgba(255, 255, 255, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.45);
 }
 .neu-inset {
-  box-shadow: inset 5px 5px 12px rgba(163, 159, 151, 0.42), inset -5px -5px 12px rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 5px 5px 12px rgba(163, 159, 151, 0.42),
+    inset -5px -5px 12px rgba(255, 255, 255, 0.75);
 }
 .neu-inset-sm {
-  box-shadow: inset 3px 3px 7px rgba(163, 159, 151, 0.38), inset -3px -3px 7px rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 3px 3px 7px rgba(163, 159, 151, 0.38),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.75);
 }
 .neu-btn {
-  background-color: #E8E5DF;
-  box-shadow: 4px 4px 10px var(--neu-shadow-dark), -4px -4px 10px var(--neu-shadow-light);
+  background-color: #e8e5df;
+  box-shadow:
+    4px 4px 10px var(--neu-shadow-dark),
+    -4px -4px 10px var(--neu-shadow-light);
   border: 1px solid rgba(255, 255, 255, 0.35);
-  transition: box-shadow 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  transition:
+    box-shadow 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 .neu-btn:active {
-  box-shadow: inset 2px 2px 6px rgba(163, 159, 151, 0.45), inset -2px -2px 6px rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 2px 2px 6px rgba(163, 159, 151, 0.45),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.75);
 }
 .neu-btn-circle {
-  background-color: #E8E5DF;
-  box-shadow: 4px 4px 10px var(--neu-shadow-dark), -4px -4px 10px var(--neu-shadow-light);
+  background-color: #e8e5df;
+  box-shadow:
+    4px 4px 10px var(--neu-shadow-dark),
+    -4px -4px 10px var(--neu-shadow-light);
   border: 1px solid rgba(255, 255, 255, 0.35);
-  transition: box-shadow 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  transition:
+    box-shadow 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 .neu-btn-circle:active {
-  box-shadow: inset 2px 2px 5px rgba(163, 159, 151, 0.45), inset -2px -2px 5px rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 2px 2px 5px rgba(163, 159, 151, 0.45),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.75);
 }
 .scroll-reveal {
   opacity: 0;
@@ -72,8 +102,12 @@ body {
   transform: translate3d(0, 0, 0) scale(1);
 }
 @keyframes neuAutoScroll {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-50%); }
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
 }
 .feedback-marquee-track {
   display: flex;
@@ -97,5 +131,5 @@ body {
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
 }

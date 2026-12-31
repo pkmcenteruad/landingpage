@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { formatDateID } from '../../utils/format';
+import ImageUploadField from '../components/ImageUploadField.jsx';
 
 // Modal Form Berita & Prestasi di Admin
 export default function ArticleFormModal({ initial, onSave, onClose }) {
@@ -8,21 +9,19 @@ export default function ArticleFormModal({ initial, onSave, onClose }) {
   const [category, setCategory] = useState(initial?.category || 'Berita');
   const [author, setAuthor] = useState(initial?.author || 'Redaksi PKM Center');
   const [date, setDate] = useState(initial?.date || formatDateID());
-  const [readTime, setReadTime] = useState(initial?.readTime || '3 menit baca');
   const [image, setImage] = useState(
     initial?.image ||
       'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80'
   );
   const [excerpt, setExcerpt] = useState(initial?.excerpt || '');
-  const [contentText, setContentText] = useState((initial?.content || []).join('\n\n'));
+  const [contentParagraphs, setContentParagraphs] = useState(
+    (initial?.content || []).length > 0 ? initial.content : ['']
+  );
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!title.trim()) return;
-    const content = contentText
-      .split(/\n{2,}|\n/)
-      .map((p) => p.trim())
-      .filter(Boolean);
+    const content = contentParagraphs.map((paragraph) => paragraph.trim()).filter(Boolean);
 
     onSave({
       id: initial?.id || `art-${Date.now()}`,
@@ -30,7 +29,6 @@ export default function ArticleFormModal({ initial, onSave, onClose }) {
       category,
       author: author.trim(),
       date: date.trim(),
-      readTime: readTime.trim(),
       image: image.trim(),
       excerpt: excerpt.trim(),
       content: content.length > 0 ? content : [excerpt.trim()],
@@ -113,31 +111,12 @@ export default function ArticleFormModal({ initial, onSave, onClose }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
-                URL Gambar Sampul
-              </label>
-              <input
-                type="url"
-                required
-                value={image}
-                onChange={(e) => setImage(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
-                Estimasi Baca
-              </label>
-              <input
-                type="text"
-                value={readTime}
-                onChange={(e) => setReadTime(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
-              />
-            </div>
-          </div>
+          <ImageUploadField
+            label="Foto Sampul Artikel"
+            value={image}
+            onChange={setImage}
+            folder="articles"
+          />
 
           <div>
             <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
@@ -154,15 +133,40 @@ export default function ArticleFormModal({ initial, onSave, onClose }) {
 
           <div>
             <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
-              Isi Artikel (Pisahkan paragraf dengan baris baru)
+              Isi Artikel
             </label>
-            <textarea
-              rows={5}
-              required
-              value={contentText}
-              onChange={(e) => setContentText(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
-            />
+            <div className="space-y-2">
+              {contentParagraphs.map((paragraph, index) => (
+                <div key={index} className="flex gap-2">
+                  <textarea
+                    rows={3}
+                    required
+                    value={paragraph}
+                    onChange={(event) => setContentParagraphs((prev) =>
+                      prev.map((value, i) => i === index ? event.target.value : value)
+                    )}
+                    placeholder={`Paragraf ${index + 1}`}
+                    className="flex-1 px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm"
+                  />
+                  {contentParagraphs.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setContentParagraphs((prev) => prev.filter((_, i) => i !== index))}
+                      className="px-3 rounded-2xl neu-btn text-[#c84b32]"
+                    >
+                      ×
+                    </button>
+                  )}
+                </div>
+              ))}
+              <button
+                type="button"
+                onClick={() => setContentParagraphs((prev) => [...prev, ''])}
+                className="text-xs font-semibold text-[#176b5b]"
+              >
+                + Tambah paragraf
+              </button>
+            </div>
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#D3CFC7]">

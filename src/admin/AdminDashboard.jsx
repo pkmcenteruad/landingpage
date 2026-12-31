@@ -23,6 +23,7 @@ import DepartmentFormModal from './forms/DepartmentFormModal.jsx';
 import CompetitionFormModal from './forms/CompetitionFormModal.jsx';
 import ArticleFormModal from './forms/ArticleFormModal.jsx';
 import { uploadSiteImage } from '../services/siteData';
+import ImageUploadField from './components/ImageUploadField.jsx';
 
 // Dashboard Utama Admin Terpisah
 export default function AdminDashboard({
@@ -31,8 +32,12 @@ export default function AdminDashboard({
   articles,
   feedbacks,
   hero,
+  branding,
+  about,
   databaseStatus,
   onSaveHero,
+  onSaveBranding,
+  onSaveAbout,
   onSaveDepartment,
   onDeleteDepartment,
   onSaveCompetition,
@@ -61,11 +66,19 @@ export default function AdminDashboard({
   });
   const [toast, setToast] = useState('');
   const [heroDraft, setHeroDraft] = useState(hero);
+  const [brandingDraft, setBrandingDraft] = useState(branding);
+  const [aboutDraft, setAboutDraft] = useState(about);
   const [isUploadingHeroImage, setIsUploadingHeroImage] = useState(false);
 
   useEffect(() => {
     setHeroDraft(hero);
   }, [hero]);
+  useEffect(() => {
+    setBrandingDraft(branding);
+  }, [branding]);
+  useEffect(() => {
+    setAboutDraft(about);
+  }, [about]);
 
   const showToast = (msg) => {
     setToast(msg);
@@ -75,6 +88,8 @@ export default function AdminDashboard({
   const navTabs = [
     { id: 'overview', label: 'Ringkasan', icon: LayoutDashboard },
     { id: 'hero', label: 'Tampilan Hero', icon: ImageIcon },
+    { id: 'about', label: 'Section Tentang', icon: Layers },
+    { id: 'branding', label: 'Logo & Identitas', icon: ShieldCheck },
     { id: 'departments', label: 'Departemen', icon: Layers, count: departments.length },
     { id: 'competitions', label: 'Perlombaan', icon: Trophy, count: competitions.length },
     { id: 'articles', label: 'Berita & Prestasi', icon: Newspaper, count: articles.length },
@@ -503,6 +518,133 @@ export default function AdminDashboard({
                     className="px-6 py-2.5 rounded-full bg-[#176b5b] text-[#F5F4F0] text-xs font-semibold hover:bg-[#125649] transition-colors"
                   >
                     Simpan Tampilan Hero
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* TAB: BRANDING */}
+            {activeTab === 'branding' && (
+              <div className="rounded-3xl bg-[#E8E5DF] neu-card p-5 sm:p-7">
+                <div className="mb-6">
+                  <h2 className="text-xl font-semibold text-[#2C2B28]">Logo & Identitas Situs</h2>
+                  <p className="text-xs text-[#636058] mt-0.5">
+                    Atur logo navigasi, nama singkat, keterangan navbar, dan ikon tab browser.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-xs font-semibold mb-1.5">Nama pada Navbar</label>
+                      <input
+                        type="text"
+                        value={brandingDraft.navTitle}
+                        onChange={(e) => setBrandingDraft((prev) => ({ ...prev, navTitle: e.target.value }))}
+                        className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold mb-1.5">Keterangan pada Navbar</label>
+                      <input
+                        type="text"
+                        value={brandingDraft.navSubtitle}
+                        onChange={(e) => setBrandingDraft((prev) => ({ ...prev, navSubtitle: e.target.value }))}
+                        className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <ImageUploadField
+                      label="Logo Navbar"
+                      value={brandingDraft.navLogo}
+                      onChange={(url) => setBrandingDraft((prev) => ({ ...prev, navLogo: url }))}
+                      folder="branding"
+                      previewClassName="aspect-square max-h-28"
+                    />
+                    <ImageUploadField
+                      label="Ikon Web / Favicon"
+                      value={brandingDraft.favicon}
+                      onChange={(url) => setBrandingDraft((prev) => ({ ...prev, favicon: url }))}
+                      folder="branding"
+                      previewClassName="aspect-square max-h-20"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex justify-end gap-3 pt-6 mt-6 border-t border-[#D3CFC7]">
+                  <button type="button" onClick={() => setBrandingDraft(branding)} className="px-5 py-2.5 rounded-full text-xs neu-btn">
+                    Batalkan
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSaveBranding({
+                        navTitle: brandingDraft.navTitle.trim(),
+                        navSubtitle: brandingDraft.navSubtitle.trim(),
+                        navLogo: brandingDraft.navLogo.trim(),
+                        favicon: brandingDraft.favicon.trim()
+                      });
+                      showToast('Identitas situs diperbarui.');
+                    }}
+                    className="px-6 py-2.5 rounded-full bg-[#176b5b] text-white text-xs font-semibold"
+                  >
+                    Simpan Identitas
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* TAB: TENTANG */}
+            {activeTab === 'about' && (
+              <div className="rounded-3xl bg-[#E8E5DF] neu-card p-5 sm:p-7">
+                <div className="mb-6">
+                  <h2 className="text-xl font-semibold text-[#2C2B28]">Edit Section Tentang</h2>
+                  <p className="text-xs text-[#636058] mt-0.5">
+                    Perbarui foto, judul, penjelasan, dan jumlah fakultas yang ditampilkan.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                  <div className="lg:col-span-7 space-y-4">
+                    <div>
+                      <label className="block text-xs font-semibold mb-1.5">Label kecil</label>
+                      <input type="text" value={aboutDraft.badge} onChange={(e) => setAboutDraft((prev) => ({ ...prev, badge: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold mb-1.5">Judul section</label>
+                      <textarea rows={3} value={aboutDraft.headline} onChange={(e) => setAboutDraft((prev) => ({ ...prev, headline: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold mb-1.5">Paragraf pertama</label>
+                      <textarea rows={3} value={aboutDraft.paragraphOne} onChange={(e) => setAboutDraft((prev) => ({ ...prev, paragraphOne: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold mb-1.5">Paragraf kedua</label>
+                      <textarea rows={3} value={aboutDraft.paragraphTwo} onChange={(e) => setAboutDraft((prev) => ({ ...prev, paragraphTwo: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm" />
+                    </div>
+                  </div>
+                  <div className="lg:col-span-5 space-y-4">
+                    <ImageUploadField
+                      label="Foto Section Tentang"
+                      value={aboutDraft.image}
+                      onChange={(url) => setAboutDraft((prev) => ({ ...prev, image: url }))}
+                      folder="about"
+                      previewClassName="aspect-[4/3]"
+                    />
+                    <div>
+                      <label className="block text-xs font-semibold mb-1.5">Keterangan foto</label>
+                      <input type="text" value={aboutDraft.imageCaption} onChange={(e) => setAboutDraft((prev) => ({ ...prev, imageCaption: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold mb-1.5">Jumlah fakultas</label>
+                      <input type="number" min="1" value={aboutDraft.facultyCount} onChange={(e) => setAboutDraft((prev) => ({ ...prev, facultyCount: Number(e.target.value) }))} className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm" />
+                    </div>
+                  </div>
+                </div>
+                <div className="flex justify-end gap-3 pt-6 mt-6 border-t border-[#D3CFC7]">
+                  <button type="button" onClick={() => setAboutDraft(about)} className="px-5 py-2.5 rounded-full text-xs neu-btn">Batalkan</button>
+                  <button type="button" onClick={() => { onSaveAbout({ ...aboutDraft, facultyCount: Number(aboutDraft.facultyCount) }); showToast('Section tentang diperbarui.'); }} className="px-6 py-2.5 rounded-full bg-[#176b5b] text-white text-xs font-semibold">
+                    Simpan Section Tentang
                   </button>
                 </div>
               </div>

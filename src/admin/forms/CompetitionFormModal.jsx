@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import ImageUploadField from '../components/ImageUploadField.jsx';
 
 // Modal Form Perlombaan di Admin
 export default function CompetitionFormModal({ initial, departments, onSave, onClose }) {
@@ -14,10 +15,16 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
   );
   const [summary, setSummary] = useState(initial?.summary || '');
   const [description, setDescription] = useState(initial?.description || '');
-  const [fieldsText, setFieldsText] = useState((initial?.fields || []).join('\n'));
-  const [reqText, setReqText] = useState((initial?.requirements || []).join('\n'));
-  const [timelineText, setTimelineText] = useState(
-    (initial?.timeline || []).map((t) => `${t.phase} | ${t.date}`).join('\n')
+  const [fields, setFields] = useState(
+    (initial?.fields || []).length > 0 ? initial.fields : ['']
+  );
+  const [requirements, setRequirements] = useState(
+    (initial?.requirements || []).length > 0 ? initial.requirements : ['']
+  );
+  const [timeline, setTimeline] = useState(
+    (initial?.timeline || []).length > 0
+      ? initial.timeline
+      : [{ phase: '', date: '' }]
   );
 
   const handleSubmit = (e) => {
@@ -38,16 +45,14 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
       image: image.trim(),
       summary: summary.trim(),
       description: description.trim() || summary.trim(),
-      fields: fieldsText.split('\n').map((s) => s.trim()).filter(Boolean),
-      requirements: reqText.split('\n').map((s) => s.trim()).filter(Boolean),
-      timeline: timelineText
-        .split('\n')
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .map((line) => {
-          const [phase, date] = line.split('|').map((s) => s.trim());
-          return { phase: phase || 'Tahapan', date: date || '-' };
-        }),
+      fields: fields.map((item) => item.trim()).filter(Boolean),
+      requirements: requirements.map((item) => item.trim()).filter(Boolean),
+      timeline: timeline
+        .map((item) => ({
+          phase: item.phase?.trim() || 'Tahapan',
+          date: item.date?.trim() || '-'
+        }))
+        .filter((item) => item.phase !== 'Tahapan' || item.date !== '-'),
       guideUrl: initial?.guideUrl || '#panduan'
     });
   };
@@ -119,18 +124,12 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
-              URL Gambar Thumbnail
-            </label>
-            <input
-              type="url"
-              required
-              value={image}
-              onChange={(e) => setImage(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
-            />
-          </div>
+          <ImageUploadField
+            label="Foto Perlombaan"
+            value={image}
+            onChange={setImage}
+            folder="competitions"
+          />
 
           <div>
             <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
@@ -160,38 +159,73 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
-                Bidang / Skema (1 per baris)
+                Bidang atau Skema
               </label>
-              <textarea
-                rows={4}
-                value={fieldsText}
-                onChange={(e) => setFieldsText(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-xs text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
-              />
+              <div className="space-y-2">
+                {fields.map((item, index) => (
+                  <input
+                    key={index}
+                    type="text"
+                    value={item}
+                    onChange={(event) => setFields((prev) => prev.map((value, i) => i === index ? event.target.value : value))}
+                    placeholder={`Skema ${index + 1}`}
+                    className="w-full px-3 py-2 rounded-xl bg-[#E8E5DF] neu-inset-sm text-xs"
+                  />
+                ))}
+                <button type="button" onClick={() => setFields((prev) => [...prev, ''])} className="text-xs font-semibold text-[#176b5b]">
+                  + Tambah skema
+                </button>
+              </div>
             </div>
             <div>
               <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
-                Persyaratan (1 per baris)
+                Persyaratan
               </label>
-              <textarea
-                rows={4}
-                value={reqText}
-                onChange={(e) => setReqText(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-xs text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
-              />
+              <div className="space-y-2">
+                {requirements.map((item, index) => (
+                  <input
+                    key={index}
+                    type="text"
+                    value={item}
+                    onChange={(event) => setRequirements((prev) => prev.map((value, i) => i === index ? event.target.value : value))}
+                    placeholder={`Persyaratan ${index + 1}`}
+                    className="w-full px-3 py-2 rounded-xl bg-[#E8E5DF] neu-inset-sm text-xs"
+                  />
+                ))}
+                <button type="button" onClick={() => setRequirements((prev) => [...prev, ''])} className="text-xs font-semibold text-[#176b5b]">
+                  + Tambah persyaratan
+                </button>
+              </div>
             </div>
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
-              Jadwal Tahapan (Format: Tahap | Waktu)
+              Jadwal Tahapan
             </label>
-            <textarea
-              rows={3}
-              value={timelineText}
-              onChange={(e) => setTimelineText(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-xs text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
-            />
+            <div className="space-y-2">
+              {timeline.map((item, index) => (
+                <div key={index} className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={item.phase}
+                    onChange={(event) => setTimeline((prev) => prev.map((value, i) => i === index ? { ...value, phase: event.target.value } : value))}
+                    placeholder="Nama tahapan"
+                    className="px-3 py-2 rounded-xl bg-[#E8E5DF] neu-inset-sm text-xs"
+                  />
+                  <input
+                    type="text"
+                    value={item.date}
+                    onChange={(event) => setTimeline((prev) => prev.map((value, i) => i === index ? { ...value, date: event.target.value } : value))}
+                    placeholder="Waktu atau periode"
+                    className="px-3 py-2 rounded-xl bg-[#E8E5DF] neu-inset-sm text-xs"
+                  />
+                </div>
+              ))}
+              <button type="button" onClick={() => setTimeline((prev) => [...prev, { phase: '', date: '' }])} className="text-xs font-semibold text-[#176b5b]">
+                + Tambah tahapan
+              </button>
+            </div>
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#D3CFC7]">

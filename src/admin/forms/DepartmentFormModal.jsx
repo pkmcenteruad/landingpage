@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import ImageUploadField from '../components/ImageUploadField.jsx';
 
 // Modal Form Departemen di Admin
 export default function DepartmentFormModal({ initial, competitions, onSave, onClose }) {
@@ -11,9 +12,13 @@ export default function DepartmentFormModal({ initial, competitions, onSave, onC
   );
   const [shortDesc, setShortDesc] = useState(initial?.shortDesc || '');
   const [fullDesc, setFullDesc] = useState(initial?.fullDesc || '');
-  const [jobDescText, setJobDescText] = useState((initial?.jobDesc || []).join('\n'));
-  const [membersText, setMembersText] = useState(
-    (initial?.members || []).map((m) => `${m.name} | ${m.role} | ${m.prodi}`).join('\n')
+  const [jobDesc, setJobDesc] = useState(
+    (initial?.jobDesc || []).length > 0 ? initial.jobDesc : ['']
+  );
+  const [members, setMembers] = useState(
+    (initial?.members || []).length > 0
+      ? initial.members
+      : [{ name: '', role: '', prodi: '', faculty: '' }]
   );
   const [competitionIds, setCompetitionIds] = useState(initial?.competitionIds || []);
 
@@ -27,23 +32,15 @@ export default function DepartmentFormModal({ initial, competitions, onSave, onC
     e.preventDefault();
     if (!name.trim()) return;
 
-    const jobDesc = jobDescText
-      .split('\n')
-      .map((s) => s.trim())
-      .filter(Boolean);
-
-    const members = membersText
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean)
-      .map((line) => {
-        const [mName, mRole, mProdi] = line.split('|').map((s) => s.trim());
-        return {
-          name: mName || 'Nama Pengurus',
-          role: mRole || 'Anggota',
-          prodi: mProdi || 'UAD'
-        };
-      });
+    const cleanedJobDesc = jobDesc.map((item) => item.trim()).filter(Boolean);
+    const cleanedMembers = members
+      .map((member) => ({
+        name: member.name?.trim() || '',
+        role: member.role?.trim() || '',
+        prodi: member.prodi?.trim() || '',
+        faculty: member.faculty?.trim() || ''
+      }))
+      .filter((member) => member.name);
 
     onSave({
       id: initial?.id || `dept-${Date.now()}`,
@@ -52,8 +49,8 @@ export default function DepartmentFormModal({ initial, competitions, onSave, onC
       thumbnail: thumbnail.trim(),
       shortDesc: shortDesc.trim(),
       fullDesc: fullDesc.trim() || shortDesc.trim(),
-      jobDesc,
-      members,
+      jobDesc: cleanedJobDesc,
+      members: cleanedMembers,
       competitionIds
     });
   };
@@ -108,27 +105,12 @@ export default function DepartmentFormModal({ initial, competitions, onSave, onC
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
-              URL Foto Thumbnail
-            </label>
-            <input
-              type="url"
-              required
-              value={thumbnail}
-              onChange={(e) => setThumbnail(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
-            />
-            {thumbnail && (
-              <div className="mt-2.5 p-1.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm max-w-xs">
-                <img
-                  src={thumbnail}
-                  alt="Pratinjau thumbnail"
-                  className="aspect-[16/9] w-full rounded-xl object-cover"
-                />
-              </div>
-            )}
-          </div>
+          <ImageUploadField
+            label="Foto Departemen"
+            value={thumbnail}
+            onChange={setThumbnail}
+            folder="departments"
+          />
 
           <div>
             <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
@@ -157,26 +139,90 @@ export default function DepartmentFormModal({ initial, competitions, onSave, onC
 
           <div>
             <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
-              Tugas Pokok (1 baris per poin)
+              Tugas Pokok
             </label>
-            <textarea
-              rows={3}
-              value={jobDescText}
-              onChange={(e) => setJobDescText(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
-            />
+            <div className="space-y-2">
+              {jobDesc.map((item, index) => (
+                <div key={index} className="flex gap-2">
+                  <input
+                    type="text"
+                    value={item}
+                    onChange={(event) => setJobDesc((prev) =>
+                      prev.map((value, itemIndex) =>
+                        itemIndex === index ? event.target.value : value
+                      )
+                    )}
+                    placeholder={`Tugas ${index + 1}`}
+                    className="flex-1 px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm"
+                  />
+                  {jobDesc.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setJobDesc((prev) => prev.filter((_, itemIndex) => itemIndex !== index))}
+                      className="px-3 rounded-2xl neu-btn text-[#c84b32]"
+                    >
+                      ×
+                    </button>
+                  )}
+                </div>
+              ))}
+              <button
+                type="button"
+                onClick={() => setJobDesc((prev) => [...prev, ''])}
+                className="text-xs font-semibold text-[#176b5b]"
+              >
+                + Tambah tugas
+              </button>
+            </div>
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
-              Pengurus (Format: Nama | Jabatan | Prodi · Fakultas)
+              Struktur Pengurus
             </label>
-            <textarea
-              rows={3}
-              value={membersText}
-              onChange={(e) => setMembersText(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-xs text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
-            />
+            <div className="space-y-3">
+              {members.map((member, index) => (
+                <div key={index} className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 rounded-2xl neu-inset-sm">
+                  {[
+                    ['name', 'Nama pengurus'],
+                    ['role', 'Jabatan'],
+                    ['prodi', 'Program studi'],
+                    ['faculty', 'Fakultas']
+                  ].map(([field, placeholder]) => (
+                    <input
+                      key={field}
+                      type="text"
+                      value={member[field] || ''}
+                      onChange={(event) => setMembers((prev) =>
+                        prev.map((value, memberIndex) =>
+                          memberIndex === index
+                            ? { ...value, [field]: event.target.value }
+                            : value
+                        )
+                      )}
+                      placeholder={placeholder}
+                      className="w-full px-3 py-2 rounded-xl bg-[#E8E5DF] neu-inset-sm text-xs"
+                    />
+                  ))}
+                  {members.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setMembers((prev) => prev.filter((_, memberIndex) => memberIndex !== index))}
+                      className="sm:col-span-2 text-[11px] text-[#c84b32] text-right"
+                    >
+                      Hapus pengurus
+                    </button>
+                  )}
+                </div>
+              ))}
+              <button
+                type="button"
+                onClick={() => setMembers((prev) => [...prev, { name: '', role: '', prodi: '', faculty: '' }])}
+                className="text-xs font-semibold text-[#176b5b]"
+              >
+                + Tambah pengurus
+              </button>
+            </div>
           </div>
 
           <div>

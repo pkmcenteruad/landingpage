@@ -26,3 +26,22 @@ export const DEFAULT_HERO = {
   primaryButtonText: 'Jelajahi Perlombaan',
   secondaryButtonText: 'Tentang PKM Center'
 };
+
+export const DEFAULT_BRANDING = {
+  navTitle: 'PKM Center',
+  navSubtitle: 'Universitas Ahmad Dahlan',
+  navLogo: '',
+  favicon: ''
+};
+
+export const DEFAULT_ABOUT = {
+  badge: 'Tentang Kami',
+  headline: 'Teman mahasiswa dalam mengembangkan gagasan hingga kompetisi nasional.',
+  paragraphOne:
+    'PKM Center Universitas Ahmad Dahlan membantu mahasiswa menyiapkan, mengembangkan, dan mengirimkan gagasan untuk lomba maupun program kreativitas.',
+  paragraphTwo:
+    'Lewat pendampingan proposal, klinik ide, dan dukungan dosen pembimbing lintas fakultas, persiapan kompetisi bisa berjalan lebih terarah.',
+  image: ABOUT_IMAGE,
+  imageCaption: 'Kegiatan pendampingan dan diskusi tim mahasiswa lintas fakultas.',
+  facultyCount: 11
+};

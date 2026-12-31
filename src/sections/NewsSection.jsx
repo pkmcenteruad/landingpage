@@ -1,5 +1,4 @@
 import { useState, useMemo } from 'react';
-import { ArrowRight, Newspaper, Clock } from 'lucide-react';
 import ScrollReveal from '../components/common/ScrollReveal.jsx';
 
 // Section 5: Berita dan Prestasi
@@ -69,10 +68,6 @@ export default function NewsSection({ articles, onSelectArticle }) {
                         }`}
                       >
                         {article.category}
-                      </span>
-                      <span className="text-[11px] text-[#636058] flex items-center gap-1">
-                        <Clock size={12} />
-                        {article.readTime}
                       </span>
                     </div>
                     <h3 className="text-lg font-semibold tracking-[-0.015em] text-[#2C2B28] leading-snug mb-2">

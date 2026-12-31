@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-export default function Navbar({ activeSection, onNavigate, isSubPage }) {
+export default function Navbar({ activeSection, onNavigate, isSubPage, branding }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
@@ -29,8 +29,11 @@ export default function Navbar({ activeSection, onNavigate, isSubPage }) {
             onClick={() => handleLinkClick('beranda')}
             className="flex items-center gap-2.5 pl-1 pr-2.5 py-1 rounded-full transition-colors text-left"
           >
-            <div className="w-9 h-9 rounded-full bg-[#E8E5DF] neu-btn-circle flex items-center justify-center shrink-0">
-              <svg
+            <div className="w-9 h-9 rounded-full bg-[#E8E5DF] neu-btn-circle flex items-center justify-center shrink-0 overflow-hidden">
+              {branding?.navLogo ? (
+                <img src={branding.navLogo} alt="Logo PKM Center" className="w-full h-full object-cover" />
+              ) : (
+                <svg
                 width="17"
                 height="17"
                 viewBox="0 0 24 24"
@@ -42,14 +45,15 @@ export default function Navbar({ activeSection, onNavigate, isSubPage }) {
               >
                 <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" />
                 <circle cx="12" cy="12" r="2.9" fill="#f26b4f" stroke="none" />
-              </svg>
+                </svg>
+              )}
             </div>
             <div className="flex flex-col leading-none">
               <span className="text-[13px] font-semibold tracking-tight text-[#2C2B28]">
-                PKM Center
+                {branding?.navTitle || 'PKM Center'}
               </span>
               <span className="text-[10px] font-medium text-[#636058] tracking-wide mt-0.5">
-                Universitas Ahmad Dahlan
+                {branding?.navSubtitle || 'Universitas Ahmad Dahlan'}
               </span>
             </div>
           </button>

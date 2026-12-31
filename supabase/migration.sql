@@ -4,6 +4,9 @@ create table if not exists public.site_content (
   updated_at timestamptz not null default now()
 );
 
+drop policy if exists "Public can update site content" on public.site_content;
+drop policy if exists "Public can upsert site content" on public.site_content;
+
 alter table public.site_content enable row level security;
 
 create policy "Public can read site content"
@@ -11,14 +14,14 @@ create policy "Public can read site content"
   to anon, authenticated
   using (true);
 
-create policy "Public can update site content"
+create policy "Authenticated can insert site content"
   on public.site_content for insert
-  to anon, authenticated
+  to authenticated
   with check (true);
 
-create policy "Public can upsert site content"
+create policy "Authenticated can update site content"
   on public.site_content for update
-  to anon, authenticated
+  to authenticated
   using (true)
   with check (true);
 
@@ -31,7 +34,7 @@ create policy "Public can view site images"
   to anon, authenticated
   using (bucket_id = 'site-images');
 
-create policy "Public can upload site images"
+create policy "Authenticated can upload site images"
   on storage.objects for insert
-  to anon, authenticated
+  to authenticated
   with check (bucket_id = 'site-images');

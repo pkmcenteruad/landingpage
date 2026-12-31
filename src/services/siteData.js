@@ -1,5 +1,23 @@
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
+export async function signInAdmin(email, password) {
+  if (!isSupabaseConfigured) return { ok: false, reason: 'not-configured' };
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) return { ok: false, reason: error.message };
+  return { ok: true, user: data.user };
+}
+
+export async function getAdminSession() {
+  if (!isSupabaseConfigured) return null;
+  const { data } = await supabase.auth.getSession();
+  return data.session?.user || null;
+}
+
+export async function signOutAdmin() {
+  if (!isSupabaseConfigured) return;
+  await supabase.auth.signOut();
+}
+
 export async function loadSiteData() {
   if (!isSupabaseConfigured) return { ok: false, reason: 'not-configured', data: null };
 
@@ -40,7 +58,7 @@ export function subscribeSiteData(onChange) {
     .subscribe();
 }
 
-export async function uploadSiteImage(file) {
+export async function uploadSiteImage(file, folder = 'site') {
   if (!isSupabaseConfigured) return { ok: false, reason: 'not-configured' };
   if (!file) return { ok: false, reason: 'file-required' };
 
@@ -48,7 +66,7 @@ export async function uploadSiteImage(file) {
     .toLowerCase()
     .replace(/[^a-z0-9.]+/g, '-')
     .replace(/^-|-$/g, '');
-  const path = `site/${Date.now()}-${safeName}`;
+  const path = `${folder}/${Date.now()}-${safeName}`;
 
   const { error } = await supabase.storage
     .from('site-images')

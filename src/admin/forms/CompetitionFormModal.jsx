@@ -63,7 +63,7 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[2rem] bg-[#E8E5DF] neu-modal p-6 sm:p-8"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[2rem] bg-[#F0F3F1] neu-modal p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-6">
@@ -90,7 +90,7 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
               />
             </div>
             <div>
@@ -100,7 +100,7 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
               <select
                 value={departmentId}
                 onChange={(e) => setDepartmentId(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
               >
                 {departments.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -120,7 +120,7 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
             />
           </div>
 
@@ -140,7 +140,7 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
               required
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
             />
           </div>
 
@@ -152,7 +152,7 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
             />
           </div>
 
@@ -169,7 +169,7 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
                     value={item}
                     onChange={(event) => setFields((prev) => prev.map((value, i) => i === index ? event.target.value : value))}
                     placeholder={`Skema ${index + 1}`}
-                    className="w-full px-3 py-2 rounded-xl bg-[#E8E5DF] neu-inset-sm text-xs"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F0F3F1] neu-inset-sm text-xs"
                   />
                 ))}
                 <button type="button" onClick={() => setFields((prev) => [...prev, ''])} className="text-xs font-semibold text-[#176b5b]">
@@ -189,7 +189,7 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
                     value={item}
                     onChange={(event) => setRequirements((prev) => prev.map((value, i) => i === index ? event.target.value : value))}
                     placeholder={`Persyaratan ${index + 1}`}
-                    className="w-full px-3 py-2 rounded-xl bg-[#E8E5DF] neu-inset-sm text-xs"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F0F3F1] neu-inset-sm text-xs"
                   />
                 ))}
                 <button type="button" onClick={() => setRequirements((prev) => [...prev, ''])} className="text-xs font-semibold text-[#176b5b]">
@@ -211,14 +211,14 @@ export default function CompetitionFormModal({ initial, departments, onSave, onC
                     value={item.phase}
                     onChange={(event) => setTimeline((prev) => prev.map((value, i) => i === index ? { ...value, phase: event.target.value } : value))}
                     placeholder="Nama tahapan"
-                    className="px-3 py-2 rounded-xl bg-[#E8E5DF] neu-inset-sm text-xs"
+                    className="px-3 py-2 rounded-xl bg-[#F0F3F1] neu-inset-sm text-xs"
                   />
                   <input
                     type="text"
                     value={item.date}
                     onChange={(event) => setTimeline((prev) => prev.map((value, i) => i === index ? { ...value, date: event.target.value } : value))}
                     placeholder="Waktu atau periode"
-                    className="px-3 py-2 rounded-xl bg-[#E8E5DF] neu-inset-sm text-xs"
+                    className="px-3 py-2 rounded-xl bg-[#F0F3F1] neu-inset-sm text-xs"
                   />
                 </div>
               ))}

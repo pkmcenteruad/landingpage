@@ -17,7 +17,7 @@ export default function NewsSection({ articles, onSelectArticle }) {
       <div className="max-w-6xl mx-auto">
         <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8E5DF] neu-inset-sm text-[11px] font-semibold uppercase tracking-wider text-[#176b5b] mb-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F3F1] neu-inset-sm text-[11px] font-semibold uppercase tracking-wider text-[#176b5b] mb-4">
               <Newspaper size={13} className="text-[#f26b4f]" />
               Publikasi & Kabar
             </span>
@@ -26,7 +26,7 @@ export default function NewsSection({ articles, onSelectArticle }) {
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2 p-1.5 rounded-full bg-[#E8E5DF] neu-inset-sm self-start md:self-auto">
+          <div className="flex flex-wrap gap-2 p-1.5 rounded-full bg-[#F0F3F1] neu-inset-sm self-start md:self-auto">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -47,9 +47,9 @@ export default function NewsSection({ articles, onSelectArticle }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {filtered.map((article, idx) => (
             <ScrollReveal key={`${filter}-${article.id}`} delay={idx * 75} className="h-full">
-              <article className="h-full rounded-[1.8rem] bg-[#E8E5DF] neu-card-hover p-4 flex flex-col justify-between">
+              <article className="h-full rounded-[1.8rem] bg-[#F0F3F1] neu-card-hover p-4 flex flex-col justify-between">
                 <div>
-                  <div className="p-1.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm mb-4">
+                  <div className="p-1.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm mb-4">
                     <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#D7D3CB]">
                       <img
                         src={article.image}
@@ -62,7 +62,7 @@ export default function NewsSection({ articles, onSelectArticle }) {
                   <div className="px-1.5">
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide bg-[#E8E5DF] neu-inset-sm ${
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide bg-[#F0F3F1] neu-inset-sm ${
                           article.category === 'Prestasi'
                             ? 'text-[#c84b32]'
                             : 'text-[#176b5b]'

@@ -446,7 +446,7 @@ export default function App() {
 
   return (
     <div
-      className="min-h-screen bg-[#E8E5DF] text-[#2C2B28] selection:bg-[#176b5b] selection:text-[#F5F4F0]"
+      className="min-h-screen bg-[#F0F3F1] text-[#2C2B28] selection:bg-[#176b5b] selection:text-[#F5F4F0]"
       style={{ fontFamily: "'Poppins', sans-serif" }}
     >
 

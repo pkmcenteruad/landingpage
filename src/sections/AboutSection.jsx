@@ -8,11 +8,11 @@ export default function AboutSection({ departmentCount, competitionCount, about 
     <section id="tentang" className="py-16 sm:py-24 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <div className="rounded-[2rem] bg-[#E8E5DF] neu-card p-6 sm:p-10 md:p-12">
+          <div className="rounded-[2rem] bg-[#F0F3F1] neu-card p-6 sm:p-10 md:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Foto di Kiri dengan Bingkai Inset Soft UI */}
               <div className="lg:col-span-6">
-                <div className="p-2.5 rounded-[1.6rem] bg-[#E8E5DF] neu-inset">
+                <div className="p-2.5 rounded-[1.6rem] bg-[#F0F3F1] neu-inset">
                   <div className="overflow-hidden rounded-2xl aspect-[4/3] bg-[#D7D3CB]">
                     <img
                       src={content.image}
@@ -28,7 +28,7 @@ export default function AboutSection({ departmentCount, competitionCount, about 
 
               {/* Penjelasan di Kanan */}
               <div className="lg:col-span-6 flex flex-col">
-                <span className="self-start inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8E5DF] neu-inset-sm text-[11px] font-semibold uppercase tracking-wider text-[#176b5b] mb-5">
+                <span className="self-start inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F3F1] neu-inset-sm text-[11px] font-semibold uppercase tracking-wider text-[#176b5b] mb-5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#f26b4f]" />
                   {content.badge}
                 </span>
@@ -44,7 +44,7 @@ export default function AboutSection({ departmentCount, competitionCount, about 
 
                 {/* Ringkasan Statistik Soft UI */}
                 <div className="grid grid-cols-3 gap-3 sm:gap-4">
-                  <div className="rounded-2xl p-4 bg-[#E8E5DF] neu-inset-sm text-center sm:text-left">
+                  <div className="rounded-2xl p-4 bg-[#F0F3F1] neu-inset-sm text-center sm:text-left">
                     <div className="text-2xl sm:text-3xl font-semibold text-[#176b5b]">
                       {competitionCount}
                     </div>
@@ -52,7 +52,7 @@ export default function AboutSection({ departmentCount, competitionCount, about 
                       Program lomba
                     </div>
                   </div>
-                  <div className="rounded-2xl p-4 bg-[#E8E5DF] neu-inset-sm text-center sm:text-left">
+                  <div className="rounded-2xl p-4 bg-[#F0F3F1] neu-inset-sm text-center sm:text-left">
                     <div className="text-2xl sm:text-3xl font-semibold text-[#c84b32]">
                       {departmentCount}
                     </div>
@@ -60,7 +60,7 @@ export default function AboutSection({ departmentCount, competitionCount, about 
                       Departemen aktif
                     </div>
                   </div>
-                  <div className="rounded-2xl p-4 bg-[#E8E5DF] neu-inset-sm text-center sm:text-left">
+                  <div className="rounded-2xl p-4 bg-[#F0F3F1] neu-inset-sm text-center sm:text-left">
                     <div className="text-2xl sm:text-3xl font-semibold text-[#2C2B28]">
                       {content.facultyCount}
                     </div>

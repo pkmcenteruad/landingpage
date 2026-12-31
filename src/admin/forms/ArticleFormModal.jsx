@@ -42,7 +42,7 @@ export default function ArticleFormModal({ initial, onSave, onClose }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[2rem] bg-[#E8E5DF] neu-modal p-6 sm:p-8"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[2rem] bg-[#F0F3F1] neu-modal p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-6">
@@ -68,7 +68,7 @@ export default function ArticleFormModal({ initial, onSave, onClose }) {
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
             />
           </div>
 
@@ -80,7 +80,7 @@ export default function ArticleFormModal({ initial, onSave, onClose }) {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
               >
                 <option value="Berita">Berita</option>
                 <option value="Kegiatan">Kegiatan</option>
@@ -95,7 +95,7 @@ export default function ArticleFormModal({ initial, onSave, onClose }) {
                 type="text"
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
               />
             </div>
             <div>
@@ -106,7 +106,7 @@ export default function ArticleFormModal({ initial, onSave, onClose }) {
                 type="text"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
               />
             </div>
           </div>
@@ -127,7 +127,7 @@ export default function ArticleFormModal({ initial, onSave, onClose }) {
               required
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
             />
           </div>
 
@@ -146,7 +146,7 @@ export default function ArticleFormModal({ initial, onSave, onClose }) {
                       prev.map((value, i) => i === index ? event.target.value : value)
                     )}
                     placeholder={`Paragraf ${index + 1}`}
-                    className="flex-1 px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm"
+                    className="flex-1 px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm"
                   />
                   {contentParagraphs.length > 1 && (
                     <button

@@ -8,7 +8,7 @@ export default function DepartmentsSection({ departments, onSelectDepartment }) 
       <div className="max-w-6xl mx-auto">
         <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8E5DF] neu-inset-sm text-[11px] font-semibold uppercase tracking-wider text-[#176b5b] mb-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F3F1] neu-inset-sm text-[11px] font-semibold uppercase tracking-wider text-[#176b5b] mb-4">
               <Layers size={13} className="text-[#f26b4f]" />
               Struktur Kerja
             </span>
@@ -28,21 +28,17 @@ export default function DepartmentsSection({ departments, onSelectDepartment }) 
               <button
                 type="button"
                 onClick={() => onSelectDepartment(dept)}
-                className="group h-full w-full text-left rounded-[1.8rem] bg-[#E8E5DF] neu-card-hover p-4 sm:p-5 flex flex-col justify-between transition-all"
+                className="group h-full w-full text-left rounded-[1.8rem] bg-[#F0F3F1] neu-card-hover p-4 sm:p-5 flex flex-col justify-between transition-all"
               >
                 <div>
                   {/* Thumbnail Foto Departemen dalam bingkai inset */}
-                  <div className="p-2 rounded-2xl bg-[#E8E5DF] neu-inset-sm mb-5">
+                  <div className="p-2 rounded-2xl bg-[#F0F3F1] neu-inset-sm mb-5">
                     <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#D7D3CB]">
                       <img
                         src={dept.thumbnail}
                         alt={dept.name}
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#E8E5DF]/92 backdrop-blur-sm text-[11px] font-semibold text-[#2C2B28] shadow-sm inline-flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#f26b4f]" />
-                        {dept.badge}
-                      </span>
                     </div>
                   </div>
 
@@ -51,7 +47,7 @@ export default function DepartmentsSection({ departments, onSelectDepartment }) 
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-[#636058]">
                         0{index + 1} · Departemen
                       </span>
-                      <div className="w-9 h-9 rounded-full bg-[#E8E5DF] neu-btn-circle flex items-center justify-center text-[#176b5b] group-hover:bg-[#176b5b] group-hover:text-[#F5F4F0] transition-colors">
+                      <div className="w-9 h-9 rounded-full bg-[#F0F3F1] neu-btn-circle flex items-center justify-center text-[#176b5b] group-hover:bg-[#176b5b] group-hover:text-[#F5F4F0] transition-colors">
                         <ArrowUpRight size={16} />
                       </div>
                     </div>

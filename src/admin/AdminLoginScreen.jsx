@@ -27,9 +27,9 @@ export default function AdminLoginScreen({ onLogin, onExit }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#E8E5DF] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-[2rem] bg-[#E8E5DF] neu-card p-8 sm:p-10">
-        <div className="w-14 h-14 rounded-2xl bg-[#E8E5DF] neu-inset-sm flex items-center justify-center mx-auto mb-5 text-[#176b5b]">
+    <div className="min-h-screen bg-[#F0F3F1] flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md rounded-[2rem] bg-[#F0F3F1] neu-card p-8 sm:p-10">
+        <div className="w-14 h-14 rounded-2xl bg-[#F0F3F1] neu-inset-sm flex items-center justify-center mx-auto mb-5 text-[#176b5b]">
           <Lock size={22} />
         </div>
 
@@ -52,7 +52,7 @@ export default function AdminLoginScreen({ onLogin, onExit }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@domain.ac.id"
-              className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+              className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
             />
           </div>
 
@@ -67,7 +67,7 @@ export default function AdminLoginScreen({ onLogin, onExit }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Masukkan kata sandi"
-                className="w-full pl-4 pr-11 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                className="w-full pl-4 pr-11 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
               />
               <button
                 type="button"
@@ -81,7 +81,7 @@ export default function AdminLoginScreen({ onLogin, onExit }) {
           </div>
 
           {error && (
-            <div className="text-xs text-[#c84b32] font-medium px-3 py-2 rounded-xl bg-[#E8E5DF] neu-inset-sm">
+            <div className="text-xs text-[#c84b32] font-medium px-3 py-2 rounded-xl bg-[#F0F3F1] neu-inset-sm">
               {error}
             </div>
           )}

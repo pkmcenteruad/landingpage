@@ -58,7 +58,7 @@ export default function CompetitionModal({ competition, onClose }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[2rem] bg-[#E8E5DF] neu-modal"
+        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[2rem] bg-[#F0F3F1] neu-modal"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative h-52 sm:h-60 w-full overflow-hidden rounded-t-[2rem] bg-[#1F2422]">
@@ -72,7 +72,7 @@ export default function CompetitionModal({ competition, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Tutup modal"
-            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#E8E5DF] text-[#2C2B28] flex items-center justify-center shadow-md hover:text-[#c84b32] transition-colors"
+            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F0F3F1] text-[#2C2B28] flex items-center justify-center shadow-md hover:text-[#c84b32] transition-colors"
           >
             <X size={18} />
           </button>
@@ -97,7 +97,7 @@ export default function CompetitionModal({ competition, onClose }) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="rounded-2xl p-5 bg-[#E8E5DF] neu-inset-sm">
+            <div className="rounded-2xl p-5 bg-[#F0F3F1] neu-inset-sm">
               <h4 className="text-sm font-semibold text-[#2C2B28] mb-3 flex items-center gap-2">
                 <BookOpen size={15} className="text-[#176b5b]" />
                 Bidang / Skema
@@ -112,7 +112,7 @@ export default function CompetitionModal({ competition, onClose }) {
               </ul>
             </div>
 
-            <div className="rounded-2xl p-5 bg-[#E8E5DF] neu-inset-sm">
+            <div className="rounded-2xl p-5 bg-[#F0F3F1] neu-inset-sm">
               <h4 className="text-sm font-semibold text-[#2C2B28] mb-3 flex items-center gap-2">
                 <CheckCircle2 size={15} className="text-[#f26b4f]" />
                 Persyaratan Umum
@@ -137,7 +137,7 @@ export default function CompetitionModal({ competition, onClose }) {
               {(Array.isArray(competition.timeline) ? competition.timeline : []).map((step, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm"
+                  className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm"
                 >
                   <span className="text-xs font-medium text-[#2C2B28]">{step.phase}</span>
                   <span className="text-[11px] font-semibold text-[#176b5b] whitespace-nowrap">

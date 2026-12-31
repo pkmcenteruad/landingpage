@@ -19,7 +19,7 @@ export default function Footer({ onNavigate: handleNavigate, onSecretOpen }) {
   };
 
   return (
-    <footer className="py-12 px-4 sm:px-6 bg-[#E8E5DF] text-[#636058] border-t border-[#D3CFC7]">
+    <footer className="py-12 px-4 sm:px-6 bg-[#F0F3F1] text-[#636058] border-t border-[#D3CFC7]">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
         <div className="flex items-center gap-2 select-none">
           <span

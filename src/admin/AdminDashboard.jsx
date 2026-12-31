@@ -146,12 +146,12 @@ export default function AdminDashboard({
   const newFeedbackCount = feedbacks.filter((f) => f.status === 'Baru').length;
 
   return (
-    <div className="min-h-screen bg-[#E8E5DF] text-[#2C2B28]">
+    <div className="min-h-screen bg-[#F0F3F1] text-[#2C2B28]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {/* Topbar Admin */}
-        <header className="rounded-3xl bg-[#E8E5DF] neu-card px-5 py-4 flex flex-wrap items-center justify-between gap-4 mb-6">
+        <header className="rounded-3xl bg-[#F0F3F1] neu-card px-5 py-4 flex flex-wrap items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#E8E5DF] neu-inset-sm flex items-center justify-center text-[#176b5b]">
+            <div className="w-10 h-10 rounded-2xl bg-[#F0F3F1] neu-inset-sm flex items-center justify-center text-[#176b5b]">
               <ShieldCheck size={19} />
             </div>
             <div>
@@ -193,7 +193,7 @@ export default function AdminDashboard({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Sidebar Navigasi Admin */}
-          <aside className="lg:col-span-3 rounded-3xl bg-[#E8E5DF] neu-card p-3 sm:p-4">
+          <aside className="lg:col-span-3 rounded-3xl bg-[#F0F3F1] neu-card p-3 sm:p-4">
             <nav className="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
               {navTabs.map((tab) => {
                 const Icon = tab.icon;
@@ -221,7 +221,7 @@ export default function AdminDashboard({
                         className={`px-2 py-0.5 rounded-full text-[10px] ${
                           active
                             ? 'bg-white/20 text-white'
-                            : 'bg-[#E8E5DF] neu-inset-sm text-[#176b5b]'
+                            : 'bg-[#F0F3F1] neu-inset-sm text-[#176b5b]'
                         }`}
                       >
                         {tab.count}
@@ -256,7 +256,7 @@ export default function AdminDashboard({
           {/* Konten Utama Admin */}
           <main className="lg:col-span-9 space-y-6">
             {toast && (
-              <div className="px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-xs font-semibold text-[#176b5b] flex items-center gap-2">
+              <div className="px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-xs font-semibold text-[#176b5b] flex items-center gap-2">
                 <Check size={14} />
                 {toast}
               </div>
@@ -274,8 +274,8 @@ export default function AdminDashboard({
                   ].map((stat) => {
                     const Icon = stat.icon;
                     return (
-                      <div key={stat.label} className="rounded-3xl bg-[#E8E5DF] neu-card p-5">
-                        <div className="w-9 h-9 rounded-xl bg-[#E8E5DF] neu-inset-sm flex items-center justify-center mb-3">
+                      <div key={stat.label} className="rounded-3xl bg-[#F0F3F1] neu-card p-5">
+                        <div className="w-9 h-9 rounded-xl bg-[#F0F3F1] neu-inset-sm flex items-center justify-center mb-3">
                           <Icon size={17} className={stat.accent} />
                         </div>
                         <div className={`text-3xl font-semibold ${stat.accent}`}>
@@ -288,7 +288,7 @@ export default function AdminDashboard({
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="rounded-3xl bg-[#E8E5DF] neu-card p-6">
+                  <div className="rounded-3xl bg-[#F0F3F1] neu-card p-6">
                     <h2 className="text-base font-semibold text-[#2C2B28] mb-4">
                       Aksi Cepat
                     </h2>
@@ -337,13 +337,13 @@ export default function AdminDashboard({
                     </div>
                   </div>
 
-                  <div className="rounded-3xl bg-[#E8E5DF] neu-card p-6">
+                  <div className="rounded-3xl bg-[#F0F3F1] neu-card p-6">
                     <h2 className="text-base font-semibold text-[#2C2B28] mb-4">
                       Masukan Terbaru
                     </h2>
                     <div className="space-y-3">
                       {feedbacks.slice(0, 3).map((fb) => (
-                        <div key={fb.id} className="p-3.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm">
+                        <div key={fb.id} className="p-3.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm">
                           <div className="flex items-center justify-between text-xs mb-1">
                             <span className="font-semibold text-[#2C2B28]">{fb.name}</span>
                             <span className="text-[10px] font-semibold text-[#176b5b]">
@@ -361,7 +361,7 @@ export default function AdminDashboard({
 
             {/* TAB: HERO */}
             {activeTab === 'hero' && (
-              <div className="rounded-3xl bg-[#E8E5DF] neu-card p-5 sm:p-7">
+              <div className="rounded-3xl bg-[#F0F3F1] neu-card p-5 sm:p-7">
                 <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
                   <div>
                     <h2 className="text-xl font-semibold text-[#2C2B28]">Edit Tampilan Hero</h2>
@@ -371,8 +371,8 @@ export default function AdminDashboard({
                   </div>
                   <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-semibold ${
                     databaseStatus === 'connected'
-                      ? 'text-[#176b5b] bg-[#E8E5DF] neu-inset-sm'
-                      : 'text-[#c84b32] bg-[#E8E5DF] neu-inset-sm'
+                      ? 'text-[#176b5b] bg-[#F0F3F1] neu-inset-sm'
+                      : 'text-[#c84b32] bg-[#F0F3F1] neu-inset-sm'
                   }`}>
                     <Cloud size={12} />
                     {databaseStatus === 'connected' ? 'Tersinkron Supabase' : 'Belum tersinkron'}
@@ -389,7 +389,7 @@ export default function AdminDashboard({
                         type="text"
                         value={heroDraft.badge}
                         onChange={(e) => setHeroDraft((prev) => ({ ...prev, badge: e.target.value }))}
-                        className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                        className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
                       />
                     </div>
 
@@ -401,7 +401,7 @@ export default function AdminDashboard({
                         rows={3}
                         value={heroDraft.headline}
                         onChange={(e) => setHeroDraft((prev) => ({ ...prev, headline: e.target.value }))}
-                        className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                        className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
                       />
                     </div>
 
@@ -413,7 +413,7 @@ export default function AdminDashboard({
                         rows={4}
                         value={heroDraft.description}
                         onChange={(e) => setHeroDraft((prev) => ({ ...prev, description: e.target.value }))}
-                        className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                        className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
                       />
                     </div>
 
@@ -426,7 +426,7 @@ export default function AdminDashboard({
                           type="text"
                           value={heroDraft.primaryButtonText}
                           onChange={(e) => setHeroDraft((prev) => ({ ...prev, primaryButtonText: e.target.value }))}
-                          className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                          className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
                         />
                       </div>
                       <div>
@@ -437,7 +437,7 @@ export default function AdminDashboard({
                           type="text"
                           value={heroDraft.secondaryButtonText}
                           onChange={(e) => setHeroDraft((prev) => ({ ...prev, secondaryButtonText: e.target.value }))}
-                          className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                          className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
                         />
                       </div>
                     </div>
@@ -448,7 +448,7 @@ export default function AdminDashboard({
                       <label className="block text-xs font-semibold text-[#2C2B28] mb-1.5">
                         Gambar Latar
                       </label>
-                      <div className="p-2 rounded-2xl bg-[#E8E5DF] neu-inset-sm mb-3">
+                      <div className="p-2 rounded-2xl bg-[#F0F3F1] neu-inset-sm mb-3">
                         <img
                           src={heroDraft.image}
                           alt="Pratinjau hero"
@@ -488,7 +488,7 @@ export default function AdminDashboard({
                         type="url"
                         value={heroDraft.image}
                         onChange={(e) => setHeroDraft((prev) => ({ ...prev, image: e.target.value }))}
-                        className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-xs focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                        className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-xs focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
                       />
                     </div>
                   </div>
@@ -525,7 +525,7 @@ export default function AdminDashboard({
 
             {/* TAB: BRANDING */}
             {activeTab === 'branding' && (
-              <div className="rounded-3xl bg-[#E8E5DF] neu-card p-5 sm:p-7">
+              <div className="rounded-3xl bg-[#F0F3F1] neu-card p-5 sm:p-7">
                 <div className="mb-6">
                   <h2 className="text-xl font-semibold text-[#2C2B28]">Logo & Identitas Situs</h2>
                   <p className="text-xs text-[#636058] mt-0.5">
@@ -541,7 +541,7 @@ export default function AdminDashboard({
                         type="text"
                         value={brandingDraft.navTitle}
                         onChange={(e) => setBrandingDraft((prev) => ({ ...prev, navTitle: e.target.value }))}
-                        className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm"
+                        className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm"
                       />
                     </div>
                     <div>
@@ -550,7 +550,7 @@ export default function AdminDashboard({
                         type="text"
                         value={brandingDraft.navSubtitle}
                         onChange={(e) => setBrandingDraft((prev) => ({ ...prev, navSubtitle: e.target.value }))}
-                        className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm"
+                        className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm"
                       />
                     </div>
                   </div>
@@ -597,7 +597,7 @@ export default function AdminDashboard({
 
             {/* TAB: TENTANG */}
             {activeTab === 'about' && (
-              <div className="rounded-3xl bg-[#E8E5DF] neu-card p-5 sm:p-7">
+              <div className="rounded-3xl bg-[#F0F3F1] neu-card p-5 sm:p-7">
                 <div className="mb-6">
                   <h2 className="text-xl font-semibold text-[#2C2B28]">Edit Section Tentang</h2>
                   <p className="text-xs text-[#636058] mt-0.5">
@@ -608,19 +608,19 @@ export default function AdminDashboard({
                   <div className="lg:col-span-7 space-y-4">
                     <div>
                       <label className="block text-xs font-semibold mb-1.5">Label kecil</label>
-                      <input type="text" value={aboutDraft.badge} onChange={(e) => setAboutDraft((prev) => ({ ...prev, badge: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm" />
+                      <input type="text" value={aboutDraft.badge} onChange={(e) => setAboutDraft((prev) => ({ ...prev, badge: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm" />
                     </div>
                     <div>
                       <label className="block text-xs font-semibold mb-1.5">Judul section</label>
-                      <textarea rows={3} value={aboutDraft.headline} onChange={(e) => setAboutDraft((prev) => ({ ...prev, headline: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm" />
+                      <textarea rows={3} value={aboutDraft.headline} onChange={(e) => setAboutDraft((prev) => ({ ...prev, headline: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm" />
                     </div>
                     <div>
                       <label className="block text-xs font-semibold mb-1.5">Paragraf pertama</label>
-                      <textarea rows={3} value={aboutDraft.paragraphOne} onChange={(e) => setAboutDraft((prev) => ({ ...prev, paragraphOne: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm" />
+                      <textarea rows={3} value={aboutDraft.paragraphOne} onChange={(e) => setAboutDraft((prev) => ({ ...prev, paragraphOne: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm" />
                     </div>
                     <div>
                       <label className="block text-xs font-semibold mb-1.5">Paragraf kedua</label>
-                      <textarea rows={3} value={aboutDraft.paragraphTwo} onChange={(e) => setAboutDraft((prev) => ({ ...prev, paragraphTwo: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm" />
+                      <textarea rows={3} value={aboutDraft.paragraphTwo} onChange={(e) => setAboutDraft((prev) => ({ ...prev, paragraphTwo: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm" />
                     </div>
                   </div>
                   <div className="lg:col-span-5 space-y-4">
@@ -633,11 +633,11 @@ export default function AdminDashboard({
                     />
                     <div>
                       <label className="block text-xs font-semibold mb-1.5">Keterangan foto</label>
-                      <input type="text" value={aboutDraft.imageCaption} onChange={(e) => setAboutDraft((prev) => ({ ...prev, imageCaption: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm" />
+                      <input type="text" value={aboutDraft.imageCaption} onChange={(e) => setAboutDraft((prev) => ({ ...prev, imageCaption: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm" />
                     </div>
                     <div>
                       <label className="block text-xs font-semibold mb-1.5">Jumlah fakultas</label>
-                      <input type="number" min="1" value={aboutDraft.facultyCount} onChange={(e) => setAboutDraft((prev) => ({ ...prev, facultyCount: Number(e.target.value) }))} className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm" />
+                      <input type="number" min="1" value={aboutDraft.facultyCount} onChange={(e) => setAboutDraft((prev) => ({ ...prev, facultyCount: Number(e.target.value) }))} className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm" />
                     </div>
                   </div>
                 </div>
@@ -652,7 +652,7 @@ export default function AdminDashboard({
 
             {/* TAB: DEPARTEMEN */}
             {activeTab === 'departments' && (
-              <div className="rounded-3xl bg-[#E8E5DF] neu-card p-5 sm:p-7">
+              <div className="rounded-3xl bg-[#F0F3F1] neu-card p-5 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                   <div>
                     <h2 className="text-xl font-semibold text-[#2C2B28]">Kelola Departemen</h2>
@@ -677,7 +677,7 @@ export default function AdminDashboard({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Cari nama departemen..."
-                    className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                    className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
                   />
                 </div>
 
@@ -685,7 +685,7 @@ export default function AdminDashboard({
                   {filteredDepartments.map((dept) => (
                     <div
                       key={dept.id}
-                      className="rounded-2xl p-3.5 sm:p-4 bg-[#E8E5DF] neu-inset-sm flex flex-col sm:flex-row sm:items-center gap-4"
+                      className="rounded-2xl p-3.5 sm:p-4 bg-[#F0F3F1] neu-inset-sm flex flex-col sm:flex-row sm:items-center gap-4"
                     >
                       <img
                         src={dept.thumbnail}
@@ -739,7 +739,7 @@ export default function AdminDashboard({
 
             {/* TAB: PERLOMBAAN */}
             {activeTab === 'competitions' && (
-              <div className="rounded-3xl bg-[#E8E5DF] neu-card p-5 sm:p-7">
+              <div className="rounded-3xl bg-[#F0F3F1] neu-card p-5 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                   <div>
                     <h2 className="text-xl font-semibold text-[#2C2B28]">Kelola Perlombaan</h2>
@@ -764,7 +764,7 @@ export default function AdminDashboard({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Cari nama perlombaan..."
-                    className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                    className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
                   />
                 </div>
 
@@ -772,7 +772,7 @@ export default function AdminDashboard({
                   {filteredCompetitions.map((comp) => (
                     <div
                       key={comp.id}
-                      className="rounded-2xl p-3.5 sm:p-4 bg-[#E8E5DF] neu-inset-sm flex flex-col sm:flex-row sm:items-center gap-4"
+                      className="rounded-2xl p-3.5 sm:p-4 bg-[#F0F3F1] neu-inset-sm flex flex-col sm:flex-row sm:items-center gap-4"
                     >
                       <img
                         src={comp.image}
@@ -824,7 +824,7 @@ export default function AdminDashboard({
 
             {/* TAB: BERITA & PRESTASI */}
             {activeTab === 'articles' && (
-              <div className="rounded-3xl bg-[#E8E5DF] neu-card p-5 sm:p-7">
+              <div className="rounded-3xl bg-[#F0F3F1] neu-card p-5 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                   <div>
                     <h2 className="text-xl font-semibold text-[#2C2B28]">
@@ -851,13 +851,13 @@ export default function AdminDashboard({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Cari judul atau kategori..."
-                    className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                    className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
                   />
                 </div>
 
                 <div className="space-y-4">
                   {filteredArticles.map((art) => (
-                    <div key={art.id} className="rounded-2xl p-4 bg-[#E8E5DF] neu-inset-sm space-y-3">
+                    <div key={art.id} className="rounded-2xl p-4 bg-[#F0F3F1] neu-inset-sm space-y-3">
                       <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                         <img
                           src={art.image}
@@ -942,7 +942,7 @@ export default function AdminDashboard({
 
             {/* TAB: SARAN & KOMENTAR */}
             {activeTab === 'feedbacks' && (
-              <div className="rounded-3xl bg-[#E8E5DF] neu-card p-5 sm:p-7">
+              <div className="rounded-3xl bg-[#F0F3F1] neu-card p-5 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                   <div>
                     <h2 className="text-xl font-semibold text-[#2C2B28]">
@@ -952,7 +952,7 @@ export default function AdminDashboard({
                       Tinjau aspirasi mahasiswa yang masuk melalui halaman utama.
                     </p>
                   </div>
-                  <div className="flex gap-1.5 p-1 rounded-full bg-[#E8E5DF] neu-inset-sm">
+                  <div className="flex gap-1.5 p-1 rounded-full bg-[#F0F3F1] neu-inset-sm">
                     {['Semua', 'Baru', 'Ditinjau'].map((status) => (
                       <button
                         key={status}
@@ -972,12 +972,12 @@ export default function AdminDashboard({
 
                 <div className="space-y-3.5">
                   {filteredFeedbacks.length === 0 ? (
-                    <div className="p-8 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-center text-xs text-[#636058]">
+                    <div className="p-8 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-center text-xs text-[#636058]">
                       Tidak ada masukan sesuai filter.
                     </div>
                   ) : (
                     filteredFeedbacks.map((fb) => (
-                      <div key={fb.id} className="rounded-2xl p-4 sm:p-5 bg-[#E8E5DF] neu-inset-sm">
+                      <div key={fb.id} className="rounded-2xl p-4 sm:p-5 bg-[#F0F3F1] neu-inset-sm">
                         <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
                           <div>
                             <div className="flex flex-wrap items-center gap-2">

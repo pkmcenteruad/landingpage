@@ -46,8 +46,8 @@ export default function FeedbackSection({ feedbacks, onAddFeedback }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Form di Kiri */}
           <ScrollReveal className="lg:col-span-5">
-            <div className="rounded-[2rem] bg-[#E8E5DF] neu-card p-6 sm:p-8">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8E5DF] neu-inset-sm text-[11px] font-semibold uppercase tracking-wider text-[#c84b32] mb-4">
+            <div className="rounded-[2rem] bg-[#F0F3F1] neu-card p-6 sm:p-8">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F3F1] neu-inset-sm text-[11px] font-semibold uppercase tracking-wider text-[#c84b32] mb-4">
                 <MessageSquare size={13} className="text-[#f26b4f]" />
                 Aspirasi Mahasiswa
               </span>
@@ -70,7 +70,7 @@ export default function FeedbackSection({ feedbacks, onAddFeedback }) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Contoh: Aisyah · FTI"
-                    className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] placeholder-[#7B776F] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                    className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] placeholder-[#7B776F] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
                   />
                 </div>
 
@@ -106,7 +106,7 @@ export default function FeedbackSection({ feedbacks, onAddFeedback }) {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tuliskan saran, pertanyaan, atau apresiasi Anda..."
-                    className="w-full px-4 py-3 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] placeholder-[#7B776F] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25 resize-none"
+                    className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] placeholder-[#7B776F] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25 resize-none"
                   />
                 </div>
 
@@ -146,7 +146,7 @@ export default function FeedbackSection({ feedbacks, onAddFeedback }) {
             </div>
 
             {feedbacks.length === 0 ? (
-              <div className="rounded-3xl bg-[#E8E5DF] neu-inset-sm p-8 text-center text-xs text-[#636058]">
+              <div className="rounded-3xl bg-[#F0F3F1] neu-inset-sm p-8 text-center text-xs text-[#636058]">
                 Belum ada masukan yang dikirim.
               </div>
             ) : !shouldScroll ? (
@@ -154,7 +154,7 @@ export default function FeedbackSection({ feedbacks, onAddFeedback }) {
                 {feedbacks.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-3xl bg-[#E8E5DF] neu-card p-5 sm:p-6 border-l-4 border-[#176b5b]"
+                    className="rounded-3xl bg-[#F0F3F1] neu-card p-5 sm:p-6 border-l-4 border-[#176b5b]"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                       <div className="flex items-center gap-2.5">
@@ -162,7 +162,7 @@ export default function FeedbackSection({ feedbacks, onAddFeedback }) {
                           {item.name}
                         </span>
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#E8E5DF] neu-inset-sm ${
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#F0F3F1] neu-inset-sm ${
                             item.category === 'Saran'
                               ? 'text-[#176b5b]'
                               : item.category === 'Apresiasi'
@@ -185,8 +185,8 @@ export default function FeedbackSection({ feedbacks, onAddFeedback }) {
                 aria-label="Daftar saran dan komentar bergulir otomatis"
               >
                 {/* Efek gradasi lembut atas & bawah menyatu dengan dasar abu */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-10 z-10 bg-gradient-to-b from-[#E8E5DF] to-transparent" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 z-10 bg-gradient-to-t from-[#E8E5DF] to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-10 z-10 bg-gradient-to-b from-[#F0F3F1] to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 z-10 bg-gradient-to-t from-[#F0F3F1] to-transparent" />
 
                 <div
                   key={trackKey}
@@ -198,7 +198,7 @@ export default function FeedbackSection({ feedbacks, onAddFeedback }) {
                   {[...baseList, ...baseList].map((item, idx) => (
                     <div key={`${item.id}-${idx}`} className="pb-4">
                       <div
-                        className={`rounded-3xl bg-[#E8E5DF] neu-card p-5 sm:p-6 border-l-4 ${
+                        className={`rounded-3xl bg-[#F0F3F1] neu-card p-5 sm:p-6 border-l-4 ${
                           item.category === 'Apresiasi'
                             ? 'border-[#f26b4f]'
                             : 'border-[#176b5b]'
@@ -210,7 +210,7 @@ export default function FeedbackSection({ feedbacks, onAddFeedback }) {
                               {item.name}
                             </span>
                             <span
-                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#E8E5DF] neu-inset-sm ${
+                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#F0F3F1] neu-inset-sm ${
                                 item.category === 'Saran'
                                   ? 'text-[#176b5b]'
                                   : item.category === 'Apresiasi'

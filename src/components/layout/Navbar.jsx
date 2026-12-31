@@ -21,7 +21,7 @@ export default function Navbar({ activeSection, onNavigate, isSubPage, branding 
       <div className="max-w-5xl mx-auto flex flex-col items-center">
         <nav
           aria-label="Navigasi Utama"
-          className="pointer-events-auto w-full flex items-center justify-between px-3 sm:px-4 py-2 rounded-full bg-[#E8E5DF]/88 backdrop-blur-md neu-nav"
+          className="pointer-events-auto w-full flex items-center justify-between px-3 sm:px-4 py-2 rounded-full bg-[#F0F3F1]/88 backdrop-blur-md neu-nav"
         >
           {/* Logo PKM Center UAD */}
           <button
@@ -29,7 +29,7 @@ export default function Navbar({ activeSection, onNavigate, isSubPage, branding 
             onClick={() => handleLinkClick('beranda')}
             className="flex items-center gap-2.5 pl-1 pr-2.5 py-1 rounded-full transition-colors text-left"
           >
-            <div className="w-9 h-9 rounded-full bg-[#E8E5DF] neu-btn-circle flex items-center justify-center shrink-0 overflow-hidden">
+            <div className="w-9 h-9 rounded-full bg-[#F0F3F1] neu-btn-circle flex items-center justify-center shrink-0 overflow-hidden">
               {branding?.navLogo ? (
                 <img src={branding.navLogo} alt="Logo PKM Center" className="w-full h-full object-cover" />
               ) : (
@@ -52,14 +52,14 @@ export default function Navbar({ activeSection, onNavigate, isSubPage, branding 
               <span className="text-[13px] font-semibold tracking-tight text-[#2C2B28]">
                 {branding?.navTitle || 'PKM Center'}
               </span>
-              <span className="text-[10px] font-medium text-[#636058] tracking-wide mt-0.5">
+              <span className="text-xs font-medium text-[#514E47] tracking-wide mt-0.5">
                 {branding?.navSubtitle || 'Universitas Ahmad Dahlan'}
               </span>
             </div>
           </button>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-1.5 px-1.5 py-1 rounded-full bg-[#E8E5DF] neu-inset-sm">
+          <div className="hidden md:flex items-center gap-1.5 px-1.5 py-1 rounded-full bg-[#F0F3F1] neu-inset-sm">
             {navItems.map((item) => {
               const isActive = !isSubPage && activeSection === item.id;
               return (
@@ -84,7 +84,7 @@ export default function Navbar({ activeSection, onNavigate, isSubPage, branding 
             <button
               type="button"
               onClick={() => handleLinkClick('saran')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] font-semibold bg-[#E8E5DF] text-[#c84b32] hover:text-[#176b5b] neu-btn"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] font-semibold bg-[#F0F3F1] text-[#96331F] hover:text-[#176b5b] neu-btn"
             >
               Saran
             </button>
@@ -101,7 +101,7 @@ export default function Navbar({ activeSection, onNavigate, isSubPage, branding 
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="pointer-events-auto md:hidden mt-3 w-full rounded-3xl bg-[#E8E5DF] neu-card p-3 flex flex-col gap-1.5">
+          <div className="pointer-events-auto md:hidden mt-3 w-full rounded-3xl bg-[#F0F3F1] neu-card p-3 flex flex-col gap-1.5">
             {navItems.map((item) => {
               const isActive = !isSubPage && activeSection === item.id;
               return (

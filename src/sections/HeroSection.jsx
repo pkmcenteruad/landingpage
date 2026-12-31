@@ -94,7 +94,7 @@ export default function HeroSection({ hero, onExplore, onAbout }) {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 pt-28 pb-24 text-center text-white">
-        <div className="hero-fade inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#10282B]/82 backdrop-blur-md border border-white/30 text-xs sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-white mb-6 shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
+        <div className="hero-fade inline-flex items-center gap-2 text-sm sm:text-base font-medium text-white mb-6 [text-shadow:0_2px_8px_rgba(0,0,0,0.8)]">
           <span className="w-2 h-2 rounded-full bg-[#f26b4f]" />
           {content.badge}
         </div>
@@ -112,7 +112,7 @@ export default function HeroSection({ hero, onExplore, onAbout }) {
           <button
             type="button"
             onClick={onExplore}
-            className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#f26b4f] text-[#1F1E1B] text-sm font-semibold hover:bg-[#e45d42] transition-colors shadow-[0_10px_24px_rgba(242,107,79,0.32)]"
+            className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#f26b4f] text-[#1F1E1B] text-sm font-semibold hover:bg-[#e45d42] transition-colors shadow-[0_4px_12px_rgba(15,23,42,0.16)]"
           >
             {content.primaryButtonText}
             <ArrowRight size={16} />

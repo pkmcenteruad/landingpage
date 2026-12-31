@@ -61,7 +61,7 @@ export default function DepartmentFormModal({ initial, competitions, onSave, onC
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[2rem] bg-[#E8E5DF] neu-modal p-6 sm:p-8"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[2rem] bg-[#F0F3F1] neu-modal p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-6">
@@ -88,7 +88,7 @@ export default function DepartmentFormModal({ initial, competitions, onSave, onC
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
               />
             </div>
             <div>
@@ -100,7 +100,7 @@ export default function DepartmentFormModal({ initial, competitions, onSave, onC
                 value={badge}
                 onChange={(e) => setBadge(e.target.value)}
                 placeholder="Aktif · 3 Lomba"
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
               />
             </div>
           </div>
@@ -121,7 +121,7 @@ export default function DepartmentFormModal({ initial, competitions, onSave, onC
               required
               value={shortDesc}
               onChange={(e) => setShortDesc(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
             />
           </div>
 
@@ -133,7 +133,7 @@ export default function DepartmentFormModal({ initial, competitions, onSave, onC
               rows={3}
               value={fullDesc}
               onChange={(e) => setFullDesc(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
             />
           </div>
 
@@ -153,7 +153,7 @@ export default function DepartmentFormModal({ initial, competitions, onSave, onC
                       )
                     )}
                     placeholder={`Tugas ${index + 1}`}
-                    className="flex-1 px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-sm"
+                    className="flex-1 px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm"
                   />
                   {jobDesc.length > 1 && (
                     <button
@@ -201,7 +201,7 @@ export default function DepartmentFormModal({ initial, competitions, onSave, onC
                         )
                       )}
                       placeholder={placeholder}
-                      className="w-full px-3 py-2 rounded-xl bg-[#E8E5DF] neu-inset-sm text-xs"
+                      className="w-full px-3 py-2 rounded-xl bg-[#F0F3F1] neu-inset-sm text-xs"
                     />
                   ))}
                   {members.length > 1 && (

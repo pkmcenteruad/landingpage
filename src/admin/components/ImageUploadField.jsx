@@ -18,7 +18,7 @@ export default function ImageUploadField({
         {label}
       </label>
       {value && (
-        <div className="p-1.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm">
+        <div className="p-1.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm">
           <img
             src={value}
             alt={`Pratinjau ${label.toLowerCase()}`}
@@ -52,7 +52,7 @@ export default function ImageUploadField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder="atau tempel URL gambar"
-        className="w-full px-4 py-2.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm text-xs text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
+        className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-xs text-[#2C2B28] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/25"
       />
       {error && <p className="text-[11px] text-[#c84b32]">{error}</p>}
     </div>

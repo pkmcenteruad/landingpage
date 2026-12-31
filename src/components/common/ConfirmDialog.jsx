@@ -7,7 +7,7 @@ export default function ConfirmDialog({ open, title, description, confirmLabel =
       onClick={onCancel}
     >
       <div
-        className="w-full max-w-md rounded-3xl bg-[#E8E5DF] p-6 sm:p-7 neu-modal"
+        className="w-full max-w-md rounded-3xl bg-[#F0F3F1] p-6 sm:p-7 neu-modal"
         onClick={(e) => e.stopPropagation()}
       >
         <h3 className="text-lg font-semibold text-[#2C2B28] mb-2">{title}</h3>

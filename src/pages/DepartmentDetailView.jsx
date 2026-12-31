@@ -14,7 +14,7 @@ export default function DepartmentDetailView({ department, competitions, onBack,
   );
 
   return (
-    <div className="min-h-screen bg-[#E8E5DF] pt-28 pb-24 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#F0F3F1] pt-28 pb-24 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
         <button
           type="button"
@@ -27,10 +27,10 @@ export default function DepartmentDetailView({ department, competitions, onBack,
 
         {/* Header Departemen dengan Thumbnail */}
         <ScrollReveal>
-          <div className="rounded-[2rem] bg-[#E8E5DF] neu-card p-5 sm:p-8 mb-7">
+          <div className="rounded-[2rem] bg-[#F0F3F1] neu-card p-5 sm:p-8 mb-7">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
               <div className="md:col-span-5">
-                <div className="p-2 rounded-2xl bg-[#E8E5DF] neu-inset-sm">
+                <div className="p-2 rounded-2xl bg-[#F0F3F1] neu-inset-sm">
                   <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#D7D3CB]">
                     <img
                       src={department.thumbnail}
@@ -41,7 +41,7 @@ export default function DepartmentDetailView({ department, competitions, onBack,
                 </div>
               </div>
               <div className="md:col-span-7">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E8E5DF] neu-inset-sm text-[11px] font-semibold text-[#c84b32] mb-4">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F0F3F1] neu-inset-sm text-[11px] font-semibold text-[#c84b32] mb-4">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#f26b4f]" />
                   {department.badge}
                 </span>
@@ -58,7 +58,7 @@ export default function DepartmentDetailView({ department, competitions, onBack,
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
           {/* Tugas Pokok */}
-          <div className="lg:col-span-7 rounded-3xl bg-[#E8E5DF] neu-card p-6 sm:p-8">
+          <div className="lg:col-span-7 rounded-3xl bg-[#F0F3F1] neu-card p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-[#2C2B28] mb-5 flex items-center gap-2.5">
               <FileText size={18} className="text-[#176b5b]" />
               Tugas Pokok & Fokus Kerja
@@ -67,7 +67,7 @@ export default function DepartmentDetailView({ department, competitions, onBack,
               {department.jobDesc.map((task, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-3 text-sm text-[#636058] leading-relaxed p-3.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm"
+                  className="flex items-start gap-3 text-sm text-[#636058] leading-relaxed p-3.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm"
                 >
                   <CheckCircle2 size={16} className="text-[#176b5b] shrink-0 mt-0.5" />
                   <span>{task}</span>
@@ -77,7 +77,7 @@ export default function DepartmentDetailView({ department, competitions, onBack,
           </div>
 
           {/* Pengurus */}
-          <div className="lg:col-span-5 rounded-3xl bg-[#E8E5DF] neu-card p-6 sm:p-8">
+          <div className="lg:col-span-5 rounded-3xl bg-[#F0F3F1] neu-card p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-[#2C2B28] mb-5 flex items-center gap-2.5">
               <Users size={18} className="text-[#f26b4f]" />
               Susunan Pengurus
@@ -86,7 +86,7 @@ export default function DepartmentDetailView({ department, competitions, onBack,
               {department.members.map((member, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm"
+                  className="p-3.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm"
                 >
                   <div className="text-sm font-semibold text-[#2C2B28]">{member.name}</div>
                   <div className="text-xs text-[#176b5b] font-semibold mt-0.5">{member.role}</div>
@@ -103,7 +103,7 @@ export default function DepartmentDetailView({ department, competitions, onBack,
             Perlombaan yang Dinaungi
           </h2>
           {managedCompetitions.length === 0 ? (
-            <div className="rounded-3xl bg-[#E8E5DF] neu-inset p-8 text-center text-sm text-[#636058]">
+            <div className="rounded-3xl bg-[#F0F3F1] neu-inset p-8 text-center text-sm text-[#636058]">
               Belum ada perlombaan yang ditautkan ke departemen ini.
             </div>
           ) : (
@@ -113,9 +113,9 @@ export default function DepartmentDetailView({ department, competitions, onBack,
                   key={comp.id}
                   type="button"
                   onClick={() => onSelectCompetition(comp)}
-                  className="text-left rounded-3xl bg-[#E8E5DF] neu-card-hover p-3.5 flex flex-col"
+                  className="text-left rounded-3xl bg-[#F0F3F1] neu-card-hover p-3.5 flex flex-col"
                 >
-                  <div className="p-1.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm mb-4">
+                  <div className="p-1.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm mb-4">
                     <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#D7D3CB]">
                       <img
                         src={comp.image}

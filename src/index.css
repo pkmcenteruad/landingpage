@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --neu-bg: #e8e5df;
+  --neu-bg: #F0F3F1;
   --neu-shadow-dark: rgba(163, 159, 151, 0.42);
   --neu-shadow-light: rgba(255, 255, 255, 0.8);
 }
 html {
   scroll-behavior: smooth;
-  background-color: #e8e5df;
+  background-color: #F0F3F1;
 }
 body {
-  background-color: #e8e5df;
+  background-color: #F0F3F1;
   overflow-x: hidden;
 }
 .neu-nav {
@@ -58,7 +58,7 @@ body {
     inset -3px -3px 7px rgba(255, 255, 255, 0.75);
 }
 .neu-btn {
-  background-color: #e8e5df;
+  background-color: #F0F3F1;
   box-shadow:
     4px 4px 10px var(--neu-shadow-dark),
     -4px -4px 10px var(--neu-shadow-light);
@@ -74,7 +74,7 @@ body {
     inset -2px -2px 6px rgba(255, 255, 255, 0.75);
 }
 .neu-btn-circle {
-  background-color: #e8e5df;
+  background-color: #F0F3F1;
   box-shadow:
     4px 4px 10px var(--neu-shadow-dark),
     -4px -4px 10px var(--neu-shadow-light);

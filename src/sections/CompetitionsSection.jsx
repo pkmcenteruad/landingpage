@@ -21,7 +21,7 @@ export default function CompetitionsSection({ competitions, departments, onSelec
       <div className="max-w-6xl mx-auto">
         <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8E5DF] neu-inset-sm text-[11px] font-semibold uppercase tracking-wider text-[#c84b32] mb-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F3F1] neu-inset-sm text-[11px] font-semibold uppercase tracking-wider text-[#c84b32] mb-4">
               <Trophy size={13} className="text-[#f26b4f]" />
               {competitions.length} Program Kompetisi
             </span>
@@ -30,7 +30,7 @@ export default function CompetitionsSection({ competitions, departments, onSelec
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2 p-1.5 rounded-full bg-[#E8E5DF] neu-inset-sm self-start md:self-auto">
+          <div className="flex flex-wrap gap-2 p-1.5 rounded-full bg-[#F0F3F1] neu-inset-sm self-start md:self-auto">
             {filterOptions.map((option) => (
               <button
                 key={option}
@@ -51,9 +51,9 @@ export default function CompetitionsSection({ competitions, departments, onSelec
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {filteredCompetitions.map((comp, idx) => (
             <ScrollReveal key={`${selectedFilter}-${comp.id}`} delay={idx * 55} className="h-full">
-              <div className="h-full rounded-3xl bg-[#E8E5DF] neu-card-hover p-3.5 flex flex-col justify-between">
+              <div className="h-full rounded-3xl bg-[#F0F3F1] neu-card-hover p-3.5 flex flex-col justify-between">
                 <div>
-                  <div className="p-1.5 rounded-2xl bg-[#E8E5DF] neu-inset-sm mb-4">
+                  <div className="p-1.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm mb-4">
                     <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#D7D3CB]">
                       <img
                         src={comp.image}
@@ -64,7 +64,7 @@ export default function CompetitionsSection({ competitions, departments, onSelec
                   </div>
 
                   <div className="px-1.5">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E8E5DF] neu-inset-sm text-[10px] font-semibold uppercase tracking-wider text-[#c84b32] mb-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F0F3F1] neu-inset-sm text-[10px] font-semibold uppercase tracking-wider text-[#c84b32] mb-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#f26b4f]" />
                       {comp.departmentName}
                     </span>

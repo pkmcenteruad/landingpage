@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Newspaper } from 'lucide-react';
+import { ArrowRight, Newspaper } from 'lucide-react';
 import ScrollReveal from '../components/common/ScrollReveal.jsx';
 
 // Section 5: Berita dan Prestasi

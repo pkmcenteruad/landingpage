@@ -484,8 +484,6 @@ export default function App() {
             onAbout={() => handleNavigate('tentang')}
           />
           <AboutSection
-            departmentCount={departments.length}
-            competitionCount={competitions.length}
             about={about}
           />
           <DepartmentsSection

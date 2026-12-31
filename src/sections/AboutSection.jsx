@@ -1,9 +1,15 @@
 import { DEFAULT_ABOUT } from '../config/constants';
+import { Instagram, Youtube, Music2 } from 'lucide-react';
 import ScrollReveal from '../components/common/ScrollReveal.jsx';
 
 // Section 2: Tentang PKM Center
-export default function AboutSection({ departmentCount, competitionCount, about }) {
+export default function AboutSection({ about }) {
   const content = { ...DEFAULT_ABOUT, ...(about || {}) };
+  const socials = [
+    { label: 'YouTube', url: content.socialLinks?.youtube, Icon: Youtube, color: 'text-[#C5221F]' },
+    { label: 'Instagram', url: content.socialLinks?.instagram, Icon: Instagram, color: 'text-[#A12B78]' },
+    { label: 'TikTok', url: content.socialLinks?.tiktok, Icon: Music2, color: 'text-[#202124]' }
+  ];
   return (
     <section id="tentang" className="py-16 sm:py-24 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
@@ -42,31 +48,26 @@ export default function AboutSection({ departmentCount, competitionCount, about 
                   {content.paragraphTwo}
                 </p>
 
-                {/* Ringkasan Statistik Soft UI */}
-                <div className="grid grid-cols-3 gap-3 sm:gap-4">
-                  <div className="rounded-2xl p-4 bg-[#F0F3F1] neu-inset-sm text-center sm:text-left">
-                    <div className="text-2xl sm:text-3xl font-semibold text-[#176b5b]">
-                      {competitionCount}
-                    </div>
-                    <div className="text-[11px] sm:text-xs text-[#636058] mt-1 leading-snug">
-                      Program lomba
-                    </div>
-                  </div>
-                  <div className="rounded-2xl p-4 bg-[#F0F3F1] neu-inset-sm text-center sm:text-left">
-                    <div className="text-2xl sm:text-3xl font-semibold text-[#c84b32]">
-                      {departmentCount}
-                    </div>
-                    <div className="text-[11px] sm:text-xs text-[#636058] mt-1 leading-snug">
-                      Departemen aktif
-                    </div>
-                  </div>
-                  <div className="rounded-2xl p-4 bg-[#F0F3F1] neu-inset-sm text-center sm:text-left">
-                    <div className="text-2xl sm:text-3xl font-semibold text-[#2C2B28]">
-                      {content.facultyCount}
-                    </div>
-                    <div className="text-[11px] sm:text-xs text-[#636058] mt-1 leading-snug">
-                      Fakultas terjangkau
-                    </div>
+                <div className="pt-2">
+                  <h3 className="text-sm font-semibold text-[#2C2B28] mb-3">
+                    Ikuti cerita dan kabar terbaru kami
+                  </h3>
+                  <div className="flex items-center gap-3">
+                    {socials.map(({ label, url, Icon, color }) => (
+                      <a
+                        key={label}
+                        href={url || '#tentang'}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`PKM Center UAD di ${label}`}
+                        onClick={(event) => {
+                          if (!url) event.preventDefault();
+                        }}
+                        className={`w-11 h-11 rounded-full bg-white border border-[#D7E0DC] shadow-sm flex items-center justify-center ${color} transition-transform hover:-translate-y-0.5`}
+                      >
+                        <Icon size={20} strokeWidth={2.2} />
+                      </a>
+                    ))}
                   </div>
                 </div>
               </div>

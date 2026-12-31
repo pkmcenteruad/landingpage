@@ -15,6 +15,15 @@ body {
   background-color: #F0F3F1;
   overflow-x: hidden;
 }
+.neu-card,
+.neu-card-hover {
+  background-color: #FBFCFB;
+  border-color: #DCE5E1;
+}
+.neu-inset,
+.neu-inset-sm {
+  background-color: #E7EEEA;
+}
 .neu-nav {
   box-shadow:
     6px 8px 20px rgba(163, 159, 151, 0.34),

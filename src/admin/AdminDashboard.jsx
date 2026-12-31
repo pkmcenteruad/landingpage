@@ -601,7 +601,7 @@ export default function AdminDashboard({
                 <div className="mb-6">
                   <h2 className="text-xl font-semibold text-[#2C2B28]">Edit Section Tentang</h2>
                   <p className="text-xs text-[#636058] mt-0.5">
-                    Perbarui foto, judul, penjelasan, dan jumlah fakultas yang ditampilkan.
+                    Perbarui foto, penjelasan, dan tautan media sosial.
                   </p>
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -635,15 +635,33 @@ export default function AdminDashboard({
                       <label className="block text-xs font-semibold mb-1.5">Keterangan foto</label>
                       <input type="text" value={aboutDraft.imageCaption} onChange={(e) => setAboutDraft((prev) => ({ ...prev, imageCaption: e.target.value }))} className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm" />
                     </div>
-                    <div>
-                      <label className="block text-xs font-semibold mb-1.5">Jumlah fakultas</label>
-                      <input type="number" min="1" value={aboutDraft.facultyCount} onChange={(e) => setAboutDraft((prev) => ({ ...prev, facultyCount: Number(e.target.value) }))} className="w-full px-4 py-3 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-sm" />
+                    <div className="space-y-3 pt-2">
+                      <h3 className="text-xs font-semibold text-[#2C2B28]">Tautan media sosial</h3>
+                      {[
+                        ['youtube', 'YouTube'],
+                        ['instagram', 'Instagram'],
+                        ['tiktok', 'TikTok']
+                      ].map(([key, label]) => (
+                        <div key={key}>
+                          <label className="block text-[11px] text-[#514E47] mb-1">{label}</label>
+                          <input
+                            type="url"
+                            value={aboutDraft.socialLinks?.[key] || ''}
+                            onChange={(e) => setAboutDraft((prev) => ({
+                              ...prev,
+                              socialLinks: { ...prev.socialLinks, [key]: e.target.value }
+                            }))}
+                            placeholder={`URL akun ${label}`}
+                            className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm text-xs"
+                          />
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
                 <div className="flex justify-end gap-3 pt-6 mt-6 border-t border-[#D3CFC7]">
                   <button type="button" onClick={() => setAboutDraft(about)} className="px-5 py-2.5 rounded-full text-xs neu-btn">Batalkan</button>
-                  <button type="button" onClick={() => { onSaveAbout({ ...aboutDraft, facultyCount: Number(aboutDraft.facultyCount) }); showToast('Section tentang diperbarui.'); }} className="px-6 py-2.5 rounded-full bg-[#176b5b] text-white text-xs font-semibold">
+                  <button type="button" onClick={() => { onSaveAbout(aboutDraft); showToast('Section tentang diperbarui.'); }} className="px-6 py-2.5 rounded-full bg-[#176b5b] text-white text-xs font-semibold">
                     Simpan Section Tentang
                   </button>
                 </div>

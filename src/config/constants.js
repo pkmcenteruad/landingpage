@@ -6,11 +6,6 @@ export const STORAGE_KEYS = {
   adminAuth: 'pkm_uad_admin_auth_v3'
 };
 
-export const ADMIN_DEMO_CREDENTIALS = {
-  username: 'admin',
-  password: 'pkm2026'
-};
-
 export const HERO_IMAGE =
   'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920&q=85';
 
@@ -43,5 +38,9 @@ export const DEFAULT_ABOUT = {
     'Lewat pendampingan proposal, klinik ide, dan dukungan dosen pembimbing lintas fakultas, persiapan kompetisi bisa berjalan lebih terarah.',
   image: ABOUT_IMAGE,
   imageCaption: 'Kegiatan pendampingan dan diskusi tim mahasiswa lintas fakultas.',
-  facultyCount: 11
+  socialLinks: {
+    youtube: '',
+    instagram: '',
+    tiktok: ''
+  }
 };

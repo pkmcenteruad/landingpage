@@ -41,10 +41,6 @@ export default function DepartmentDetailView({ department, competitions, onBack,
                 </div>
               </div>
               <div className="md:col-span-7">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F0F3F1] neu-inset-sm text-[11px] font-semibold text-[#c84b32] mb-4">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#f26b4f]" />
-                  {department.badge}
-                </span>
                 <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#2C2B28] mb-3">
                   {department.name}
                 </h1>
@@ -90,7 +86,12 @@ export default function DepartmentDetailView({ department, competitions, onBack,
                 >
                   <div className="text-sm font-semibold text-[#2C2B28]">{member.name}</div>
                   <div className="text-xs text-[#176b5b] font-semibold mt-0.5">{member.role}</div>
-                  <div className="text-[11px] text-[#636058] mt-0.5">{member.prodi}</div>
+                  {member.prodi && (
+                    <div className="text-xs text-[#514E47] mt-1">Program Studi: {member.prodi}</div>
+                  )}
+                  {member.faculty && (
+                    <div className="text-xs text-[#514E47] mt-0.5">Fakultas: {member.faculty}</div>
+                  )}
                 </div>
               ))}
             </div>

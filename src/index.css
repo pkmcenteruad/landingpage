@@ -128,9 +128,21 @@ body {
 .feedback-marquee-track.is-paused {
   animation-play-state: paused;
 }
+.officials-marquee-track {
+  display: flex;
+  flex-direction: column;
+  animation: neuAutoScroll var(--officials-scroll-duration, 24s) linear infinite;
+}
+.officials-marquee-wrapper:hover .officials-marquee-track {
+  animation-play-state: paused;
+}
 @media (prefers-reduced-motion: reduce) {
-  .feedback-marquee-track {
+  .feedback-marquee-track,
+  .officials-marquee-track {
     animation: none;
+  }
+  .officials-marquee-wrapper {
+    overflow-y: auto;
   }
   .scroll-reveal {
     opacity: 1;

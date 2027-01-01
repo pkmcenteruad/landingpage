@@ -6,9 +6,9 @@ import ScrollReveal from '../components/common/ScrollReveal.jsx';
 export default function AboutSection({ about }) {
   const content = { ...DEFAULT_ABOUT, ...(about || {}) };
   const socials = [
-    { label: 'YouTube', url: content.socialLinks?.youtube, Icon: Youtube, color: 'text-[#C5221F]' },
-    { label: 'Instagram', url: content.socialLinks?.instagram, Icon: Instagram, color: 'text-[#A12B78]' },
-    { label: 'TikTok', url: content.socialLinks?.tiktok, Icon: Music2, color: 'text-[#202124]' }
+    { label: 'Instagram', url: content.socialLinks?.instagram, Icon: Instagram, color: 'bg-gradient-to-br from-[#F9CE34] via-[#EE2A7B] to-[#6228D7]' },
+    { label: 'TikTok', url: content.socialLinks?.tiktok, Icon: Music2, color: 'bg-[#171717]' },
+    { label: 'YouTube', url: content.socialLinks?.youtube, Icon: Youtube, color: 'bg-[#DC2626]' }
   ];
   return (
     <section id="tentang" className="py-16 sm:py-24 px-4 sm:px-6">
@@ -63,9 +63,9 @@ export default function AboutSection({ about }) {
                         onClick={(event) => {
                           if (!url) event.preventDefault();
                         }}
-                        className={`w-11 h-11 rounded-full bg-white border border-[#D7E0DC] shadow-sm flex items-center justify-center ${color} transition-transform hover:-translate-y-0.5`}
+                        className={`w-14 h-14 rounded-[10px] shadow-sm flex items-center justify-center text-white transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b5b] ${color}`}
                       >
-                        <Icon size={20} strokeWidth={2.2} />
+                        <Icon size={23} strokeWidth={2.5} />
                       </a>
                     ))}
                   </div>

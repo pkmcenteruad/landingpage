@@ -101,7 +101,7 @@ export default function HeroSection({ hero, onExplore, onAbout }) {
 
         <HeroAnimatedHeadline
           text={content.headline}
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] text-white font-semibold tracking-[-0.025em] leading-[1.08] mb-6 [text-shadow:0_3px_10px_rgba(0,0,0,0.82),0_10px_34px_rgba(0,0,0,0.52)]"
+          className="mx-auto max-w-5xl break-words text-balance text-4xl sm:text-5xl md:text-6xl lg:text-[68px] text-white font-semibold tracking-[-0.025em] leading-[1.16] pb-2 mb-6 [text-shadow:0_3px_10px_rgba(0,0,0,0.82),0_10px_34px_rgba(0,0,0,0.52)]"
         />
 
         <p className="hero-fade max-w-3xl mx-auto px-5 py-3 rounded-2xl text-[15px] sm:text-lg text-white leading-relaxed font-medium mb-10 bg-[#10282B]/68 backdrop-blur-md border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.25)] [text-shadow:0_2px_8px_rgba(0,0,0,0.75)]">

@@ -6,11 +6,9 @@ export default function HeroAnimatedHeadline({ text, className = '' }) {
         <span key={`${word}-${index}`}>
           <span
             aria-hidden="true"
-            className="inline-block overflow-hidden align-bottom pb-1"
+            className="hero-word inline-block align-baseline"
           >
-            <span className="hero-word inline-block will-change-transform">
-              {word}
-            </span>
+            {word}
           </span>
           {index < words.length - 1 ? ' ' : null}
         </span>

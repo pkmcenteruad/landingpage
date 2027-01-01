@@ -12,6 +12,10 @@ export default function DepartmentDetailView({ department, competitions, onBack,
   const managedCompetitions = competitions.filter((c) =>
     department.competitionIds.includes(c.id)
   );
+  const members = Array.isArray(department.members) ? department.members : [];
+  const shouldAutoScrollMembers = members.length > 3;
+  const memberGroups = shouldAutoScrollMembers ? [members, members] : [members];
+  const memberScrollDuration = Math.max(18, members.length * 5);
 
   return (
     <div className="min-h-screen bg-[#F0F3F1] pt-28 pb-24 px-4 sm:px-6">
@@ -78,22 +82,38 @@ export default function DepartmentDetailView({ department, competitions, onBack,
               <Users size={18} className="text-[#f26b4f]" />
               Susunan Pengurus
             </h2>
-            <div className="space-y-3">
-              {department.members.map((member, idx) => (
-                <div
-                  key={idx}
-                  className="p-3.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm"
-                >
-                  <div className="text-sm font-semibold text-[#2C2B28]">{member.name}</div>
-                  <div className="text-xs text-[#176b5b] font-semibold mt-0.5">{member.role}</div>
-                  {member.prodi && (
-                    <div className="text-xs text-[#514E47] mt-1">Program Studi: {member.prodi}</div>
-                  )}
-                  {member.faculty && (
-                    <div className="text-xs text-[#514E47] mt-0.5">Fakultas: {member.faculty}</div>
-                  )}
-                </div>
-              ))}
+            <div
+              className={`relative ${shouldAutoScrollMembers ? 'max-h-[340px] overflow-hidden officials-marquee-wrapper' : 'max-h-[340px] overflow-y-auto'}`}
+              aria-label="Daftar pengurus departemen"
+            >
+              <div
+                className={shouldAutoScrollMembers ? 'officials-marquee-track' : ''}
+                style={shouldAutoScrollMembers ? { '--officials-scroll-duration': `${memberScrollDuration}s` } : undefined}
+              >
+                {memberGroups.map((group, groupIndex) => (
+                  <div
+                    key={groupIndex}
+                    aria-hidden={shouldAutoScrollMembers && groupIndex > 0}
+                    className="space-y-3"
+                  >
+                    {group.map((member, idx) => (
+                      <div
+                        key={`${member.name}-${idx}`}
+                        className="p-3.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm"
+                      >
+                        <div className="text-sm font-semibold text-[#2C2B28]">{member.name}</div>
+                        <div className="text-xs text-[#176b5b] font-semibold mt-0.5">{member.role}</div>
+                        {member.prodi && (
+                          <div className="text-xs text-[#514E47] mt-1">Program Studi: {member.prodi}</div>
+                        )}
+                        {member.faculty && (
+                          <div className="text-xs text-[#514E47] mt-0.5">Fakultas: {member.faculty}</div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

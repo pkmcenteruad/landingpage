@@ -1,14 +1,14 @@
 import { DEFAULT_ABOUT } from '../config/constants';
-import { Instagram, Youtube, Music2 } from 'lucide-react';
+import { siInstagram, siTiktok, siYoutube } from 'simple-icons';
 import ScrollReveal from '../components/common/ScrollReveal.jsx';
 
 // Section 2: Tentang PKM Center
 export default function AboutSection({ about }) {
   const content = { ...DEFAULT_ABOUT, ...(about || {}) };
   const socials = [
-    { label: 'Instagram', url: content.socialLinks?.instagram, Icon: Instagram, color: 'bg-gradient-to-br from-[#F9CE34] via-[#EE2A7B] to-[#6228D7]' },
-    { label: 'TikTok', url: content.socialLinks?.tiktok, Icon: Music2, color: 'bg-[#171717]' },
-    { label: 'YouTube', url: content.socialLinks?.youtube, Icon: Youtube, color: 'bg-[#DC2626]' }
+    { label: 'Instagram', url: content.socialLinks?.instagram, icon: siInstagram, color: 'bg-gradient-to-br from-[#F9CE34] via-[#EE2A7B] to-[#6228D7]' },
+    { label: 'TikTok', url: content.socialLinks?.tiktok, icon: siTiktok, color: 'bg-[#171717]' },
+    { label: 'YouTube', url: content.socialLinks?.youtube, icon: siYoutube, color: 'bg-[#DC2626]' }
   ];
   return (
     <section id="tentang" className="py-16 sm:py-24 px-4 sm:px-6">
@@ -53,7 +53,7 @@ export default function AboutSection({ about }) {
                     Ikuti cerita dan kabar terbaru kami
                   </h3>
                   <div className="flex items-center gap-3">
-                    {socials.map(({ label, url, Icon, color }) => (
+                    {socials.map(({ label, url, icon, color }) => (
                       <a
                         key={label}
                         href={url || '#tentang'}
@@ -65,7 +65,13 @@ export default function AboutSection({ about }) {
                         }}
                         className={`w-14 h-14 rounded-[10px] shadow-sm flex items-center justify-center text-white transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b5b] ${color}`}
                       >
-                        <Icon size={23} strokeWidth={2.5} />
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          className="w-6 h-6 fill-current"
+                        >
+                          <path d={icon.path} />
+                        </svg>
                       </a>
                     ))}
                   </div>

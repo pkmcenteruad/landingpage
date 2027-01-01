@@ -94,20 +94,20 @@ export default function DepartmentDetailView({ department, competitions, onBack,
                   <div
                     key={groupIndex}
                     aria-hidden={shouldAutoScrollMembers && groupIndex > 0}
-                    className="space-y-3"
+                    className="flex flex-col gap-4"
                   >
                     {group.map((member, idx) => (
                       <div
                         key={`${member.name}-${idx}`}
-                        className="p-3.5 rounded-2xl bg-[#F0F3F1] neu-inset-sm"
+                        className="p-4 rounded-2xl bg-[#F0F3F1] neu-inset-sm leading-relaxed"
                       >
-                        <div className="text-sm font-semibold text-[#2C2B28]">{member.name}</div>
-                        <div className="text-xs text-[#176b5b] font-semibold mt-0.5">{member.role}</div>
+                        <div className="text-sm font-semibold leading-snug text-[#2C2B28]">{member.name}</div>
+                        <div className="text-xs text-[#176b5b] font-semibold mt-1 leading-snug">{member.role}</div>
                         {member.prodi && (
-                          <div className="text-xs text-[#514E47] mt-1">Program Studi: {member.prodi}</div>
+                          <div className="text-xs text-[#514E47] mt-2 leading-snug">Program Studi: {member.prodi}</div>
                         )}
                         {member.faculty && (
-                          <div className="text-xs text-[#514E47] mt-0.5">Fakultas: {member.faculty}</div>
+                          <div className="text-xs text-[#514E47] mt-1 leading-snug">Fakultas: {member.faculty}</div>
                         )}
                       </div>
                     ))}
